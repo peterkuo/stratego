@@ -35,7 +35,14 @@ node tools/preview.mjs 4197 --lan 192.168.1.25
 ```
 
 ## GitHub 儲存庫、分支、Pages 來源、正式網址
-- 尚未初始化 Git／未提交／未推送（依指示等待使用者試玩確認並說「發布」後才執行）。
+- **本機 Git**：已初始化獨立儲存庫（分支 `main`，首版提交 `f753259`，`v001`，48 檔，工作區乾淨）。
+- **GitHub 遠端與 Pages（暫受限於 GitHub 建倉頻率限制）**：目標 `https://github.com/peterkuo/stratego` / `https://peterkuo.github.io/stratego/`（公開儲存庫、`main` 根目錄 `/`）。因同時間批次新建多個儲存庫觸發 GitHub `createRepository` 頻率限制，待冷卻後執行下列 3 行即可完成推送、啟用 Pages 與同步公開目錄：
+  ```powershell
+  cd C:\projects\webApp\stratego
+  gh repo create peterkuo/stratego --public --source=. --remote=origin --push --description "Anti-cheat Classic Stratego two-player tactical board game with Bayesian AI, SHA-256 commit-reveal P2P, and offline HTML support." --homepage "https://peterkuo.github.io/stratego/"
+  gh api -X POST repos/peterkuo/stratego/pages -f "source[branch]=main" -f "source[path]=/"
+  cd C:\projects\webApp\webapp-kit; node tools/publish-app.mjs stratego --sync
+  ```
 
 ## 已測項目與結果、實機待測項目
 - 詳見 [AUDIT_REPORT.md](../AUDIT_REPORT.md)：6 道品質驗收全數 PASS、`calibrate-levels.mjs` L1–L6 全綠燈、桌機 `1280×800` 與手機 `390×844` 實機瀏覽器 E2E 全數通過（0 錯誤、0px 溢出、QR `<svg>` 實機渲染 `158.29×158.29px`）。
