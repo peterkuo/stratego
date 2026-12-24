@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f4f1e8">
+  <meta name="description" content="Stratego — anti-cheat two-player tactical board game with Bayesian AI, SHA-256 commit-reveal P2P, study library, and endgame setup.">
+  <title>Stratego</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./engine.js"></script>
+  <script defer src="./ai.js"></script>
+  <script defer src="./classics.js"></script>
+  <script defer src="./pvp.js"></script>
+  <script defer src="./qr.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <strong class="brand-title" data-text="appTitle">Stratego</strong>
+        <span id="modeBadge" class="mode-badge">vs AI</span>
+        <small id="version" class="version-tag" dir="ltr"></small>
+      </div>
+      <div class="top-controls">
+        <select id="levelSelect" class="top-select" aria-label="AI Level">
+          <option value="1" data-text="lv1">Lv.1 Novice</option>
+          <option value="2" data-text="lv2">Lv.2 Amateur</option>
+          <option value="3" data-text="lv3" selected>Lv.3 Intermediate</option>
+          <option value="4" data-text="lv4">Lv.4 Expert</option>
+          <option value="5" data-text="lv5">Lv.5 Master</option>
+          <option value="6" data-text="lv6">Lv.6 Grandmaster</option>
+        </select>
+        <select id="language" class="top-select lang-select" aria-label="Language"></select>
+        <button id="shareBtn" type="button" class="icon-btn" aria-label="Share" title="Share">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="board-column">
+        <div id="studyBar" class="context-bar" hidden>
+          <div class="context-row">
+            <select id="studyCategory" aria-label="Category"></select>
+            <input id="studySearch" type="search" placeholder="Search..." aria-label="Search">
+          </div>
+          <div id="studyList" class="study-chips"></div>
+          <div class="context-row study-nav">
+            <button id="studyFirst" type="button" class="btn-sm">⏮</button>
+            <button id="studyPrev" type="button" class="btn-sm">◀</button>
+            <button id="studyNext" type="button" class="btn-sm">▶</button>
+            <button id="studyAuto" type="button" class="btn-sm" data-text="studyAuto">Auto</button>
+            <button id="studyGuess" type="button" class="btn-sm" data-text="studyGuess">Guess</button>
+            <button id="studyFog" type="button" class="btn-sm" data-text="studyOmniscient">Full View</button>
+            <button id="studyPlayFromHere" type="button" class="btn-sm btn-accent" data-text="studyPlay">Play Here</button>
+          </div>
+          <p id="studySummary" class="study-summary"></p>
+        </div>
+
+        <div id="endgameBar" class="context-bar" hidden>
+          <div class="context-row">
+            <select id="egSide" aria-label="Piece Side">
+              <option value="R" data-text="sideRed">Red</option>
+              <option value="B" data-text="sideBlue">Blue</option>
+            </select>
+            <select id="egRank" aria-label="Piece Rank"></select>
+            <label class="inline-check"><input id="egRevealed" type="checkbox"> <span data-text="egRevealed">Revealed</span></label>
+            <select id="egTurn" aria-label="First Turn">
+              <option value="R" data-text="redFirst">Red first</option>
+              <option value="B" data-text="blueFirst">Blue first</option>
+            </select>
+          </div>
+          <div class="context-row">
+            <button id="egErase" type="button" class="btn-sm" data-text="egErase">Eraser</button>
+            <button id="egClear" type="button" class="btn-sm" data-text="clear">Clear</button>
+            <button id="egStart" type="button" class="btn-sm btn-accent" data-text="egStart">Start Endgame</button>
+          </div>
+        </div>
+
+        <div id="returnStudyBar" class="context-bar" hidden>
+          <button id="returnStudyBtn" type="button" class="btn-sm btn-accent" data-text="returnStudy">↩ Return to Study</button>
+        </div>
+
+        <div class="board-frame">
+          <div id="board" class="board" role="grid" aria-label="Stratego Board"></div>
+          <div id="curtain" class="curtain" hidden>
+            <div class="curtain-card">
+              <p id="curtainText"></p>
+              <button id="curtainConfirm" type="button" class="btn-primary" data-text="curtainReady">Ready — Show Board</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="setupPanel" class="setup-panel" hidden>
+          <div class="setup-head">
+            <span id="setupCount" class="setup-count"></span>
+            <div class="setup-actions">
+              <select id="templateSelect" aria-label="Formation Template"></select>
+              <button id="btnRandomSetup" type="button" class="btn-sm" data-text="randomSetup">Random</button>
+              <button id="btnClearSetup" type="button" class="btn-sm" data-text="clear">Clear</button>
+              <button id="btnReadyBattle" type="button" class="btn-primary" data-text="readyBattle">Start Battle</button>
+            </div>
+          </div>
+          <div id="setupTray" class="setup-tray"></div>
+          <p class="setup-hint" data-text="setupHint">Tap pieces to place or swap, or drag directly on the board.</p>
+        </div>
+      </section>
+
+      <aside class="control-column">
+        <div id="statusBox" class="status-box">
+          <div class="status-main">
+            <span id="turnDot" class="turn-dot red"></span>
+            <strong id="statusText">Your turn (Red)</strong>
+          </div>
+          <div id="combatBanner" class="combat-banner" hidden></div>
+          <div id="pvpBanner" class="pvp-banner" hidden></div>
+        </div>
+
+        <div id="evalBox" class="eval-box" hidden>
+          <div class="eval-head">
+            <span id="evalLabel" data-text="evalTitle">Evaluation</span>
+            <strong id="evalPct">50%</strong>
+          </div>
+          <div class="eval-bar-track"><div id="evalBarFill" class="eval-bar-fill" style="width:50%"></div></div>
+          <div id="evalDetail" class="eval-detail"></div>
+        </div>
+
+        <div class="btn-group move-group">
+          <button id="btnUndo" type="button" class="btn-ctl" data-text="undo">↶ Undo</button>
+          <button id="btnForward" type="button" class="btn-ctl" data-text="forward">↷ Forward</button>
+          <button id="btnFlip" type="button" class="btn-ctl" data-text="flip">⇅ Flip</button>
+        </div>
+
+        <div class="btn-group eval-group">
+          <button id="btnEval" type="button" class="btn-ctl" aria-pressed="false" data-text="evalBtn">◎ Evaluate</button>
+          <select id="evalLevelSelect" class="ctl-select" aria-label="Evaluation Strength">
+            <option value="6" data-text="evalLv6">Eval Lv.6</option>
+            <option value="5" data-text="evalLv5">Eval Lv.5</option>
+            <option value="4" data-text="evalLv4">Eval Lv.4</option>
+          </select>
+        </div>
+
+        <div class="btn-group primary-group">
+          <button id="btnNewGame" type="button" class="btn-ctl btn-accent" data-text="newGame">↺ New Game</button>
+          <button id="btnMode" type="button" class="btn-ctl" data-text="modeBtn">☰ Mode</button>
+        </div>
+
+        <div class="btn-group util-group">
+          <button id="btnIO" type="button" class="btn-sm" data-text="ioBtn">Save / Load</button>
+          <button id="btnAiMove" type="button" class="btn-sm" data-text="aiMoveBtn">▶ AI Move</button>
+          <button id="btnResign" type="button" class="btn-sm" data-text="resignBtn">Resign</button>
+        </div>
+
+        <div class="history-panel">
+          <div class="history-head">
+            <span data-text="battleLog">Battle Log</span>
+            <small id="plyCounter">0</small>
+          </div>
+          <ol id="moveLog" class="move-log"></ol>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Mode & P2P Dialog -->
+  <dialog id="modeDialog" class="app-dialog" aria-labelledby="modeDialogTitle">
+    <form method="dialog" class="dialog-head">
+      <h2 id="modeDialogTitle" data-text="modeTitle">Game Mode</h2>
+      <button type="submit" class="icon-btn" aria-label="Close">×</button>
+    </form>
+    <div class="dialog-body">
+      <div class="field-group">
+        <label data-text="variantLabel">Variant</label>
+        <div class="seg-row">
+          <button type="button" class="seg-btn active" data-variant="standard" data-text="varStandard">Standard (40)</button>
+          <button type="button" class="seg-btn" data-variant="quick" data-text="varQuick">Quick Battle (10)</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label data-text="selectMode">Mode</label>
+        <div class="mode-grid">
+          <button type="button" class="mode-card" data-mode="ai" data-text="modeAI">Single vs AI</button>
+          <button type="button" class="mode-card" data-mode="local" data-text="modeLocal">Local 2P</button>
+          <button type="button" class="mode-card" data-mode="pvp" data-text="modePVP">Online P2P</button>
+          <button type="button" class="mode-card" data-mode="study" data-text="modeStudy">Study Classics</button>
+          <button type="button" class="mode-card" data-mode="endgame" data-text="modeEndgame">Endgame Setup</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="assistSelect" data-text="assistLabel">2P Computer Assist</label>
+        <select id="assistSelect" class="full-select">
+          <option value="off" data-text="assistOff">Off</option>
+          <option value="both" data-text="assistBoth">Both sides</option>
+          <option value="R" data-text="assistRed">Red only</option>
+          <option value="B" data-text="assistBlue">Blue only</option>
+        </select>
+        <p class="field-hint" data-text="assistHint">Strictly uses public board info only — never peeks at hidden enemy ranks.</p>
+      </div>
+
+      <div id="pvpPanel" class="pvp-panel" hidden>
+        <h3 data-text="pvpTitle">Online P2P (SHA-256 Anti-Cheat)</h3>
+        <div class="pvp-actions">
+          <button id="btnHostRoom" type="button" class="btn-primary" data-text="hostRoom">Create Room</button>
+        </div>
+        <div class="pvp-join-row">
+          <input id="joinCodeInput" type="text" maxlength="4" placeholder="ABCD" aria-label="Room Code">
+          <button id="btnJoinRoom" type="button" class="btn-ctl" data-text="joinRoom">Join</button>
+          <button id="btnSpectateRoom" type="button" class="btn-ctl" data-text="spectateRoom">Watch</button>
+        </div>
+        <div id="pvpRoomInfo" class="pvp-room-info" hidden>
+          <div class="room-code-display"><span data-text="roomCodeLabel">Room</span>: <strong id="roomCodeText" dir="ltr">----</strong></div>
+          <div id="pvpQrBox" class="qr-box"></div>
+          <div class="pvp-copy-row">
+            <button id="btnCopyRoomLink" type="button" class="btn-sm" data-text="copyRoomLink">Copy Invite Link</button>
+            <button id="btnCopySpecLink" type="button" class="btn-sm" data-text="copySpecLink">Copy Watch Link</button>
+            <button id="btnLeaveRoom" type="button" class="btn-sm" data-text="leaveRoom">Leave</button>
+          </div>
+        </div>
+        <p id="pvpStatusText" class="field-hint"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Save / Load Dialog (#ioDialog) -->
+  <dialog id="ioDialog" class="app-dialog" aria-labelledby="ioDialogTitle">
+    <form method="dialog" class="dialog-head">
+      <h2 id="ioDialogTitle" data-text="ioTitle">Save / Load Record</h2>
+      <button type="submit" class="icon-btn" aria-label="Close">×</button>
+    </form>
+    <div class="dialog-body">
+      <div class="field-group">
+        <label for="ioText" data-text="ioCodeLabel">Position Code or Battle Record</label>
+        <textarea id="ioText" rows="7" spellcheck="false"></textarea>
+      </div>
+      <div class="io-actions">
+        <button id="btnCopyPos" type="button" class="btn-sm" data-text="copyPos">Copy Code</button>
+        <button id="btnCopyRecord" type="button" class="btn-sm" data-text="copyRecord">Copy Record</button>
+        <button id="btnDownloadTxt" type="button" class="btn-sm" data-text="downloadTxt">Download .txt</button>
+        <button id="btnImportText" type="button" class="btn-primary" data-text="importBtn">Import & Restore</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Share Dialog -->
+  <dialog id="shareDialog" class="app-dialog" aria-labelledby="shareDialogTitle">
+    <form method="dialog" class="dialog-head">
+      <h2 id="shareDialogTitle" data-text="shareTitle">Share</h2>
+      <button type="submit" class="icon-btn" aria-label="Close">×</button>
+    </form>
+    <div class="dialog-body share-body">
+      <div id="shareQrBox" class="qr-box"></div>
+      <input id="shareUrlInput" type="text" readonly class="share-url-input" aria-label="Share URL">
+      <div class="share-actions">
+        <button id="btnShareCopyUrl" type="button" class="btn-primary" data-text="copyLink">Copy Link</button>
+        <button id="btnShareCopyRecord" type="button" class="btn-ctl" data-text="copyRecord">Copy Record</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- P2P Assist Consent Dialog -->
+  <dialog id="assistConsentDialog" class="app-dialog" aria-labelledby="assistConsentTitle">
+    <div class="dialog-head">
+      <h2 id="assistConsentTitle" data-text="assistConsentTitle">Computer Assist Request</h2>
+    </div>
+    <div class="dialog-body">
+      <p id="assistConsentMsg"></p>
+      <div class="io-actions">
+        <button id="btnAssistAccept" type="button" class="btn-primary" data-text="accept">Accept</button>
+        <button id="btnAssistDecline" type="button" class="btn-ctl" data-text="decline">Decline</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Help Dialog (preserves webapp-kit update/download/history/install structure) -->
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+    <section class="help-rules">
+      <p data-text="helpIntro"></p>
+      <p data-text="helpCombat"></p>
+      <p data-text="helpAntiCheat"></p>
+      <p data-text="helpEval"></p>
+    </section>
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="stratego.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      <p class="other-apps-wrap"><a id="otherApps" target="_blank" rel="noopener noreferrer" data-text="otherApps">Explore more apps by TaiOne ↗</a></p>
+    </footer>
+  </dialog>
+
+  <div id="appToast" popover="manual" class="app-toast" role="status"></div>
+</body>
+</html>
