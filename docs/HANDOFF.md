@@ -53,3 +53,9 @@ node tools/preview.mjs 4197 --lan 192.168.1.25
 ## 已知限制與下一步
 - 離線單檔 `offline.html` 不含 WebRTC P2P（已自動排除 `pvp.js` 並提示需連網使用）；線上 P2P 開房時動態載入 PeerJS CDN。
 - 下一步：若遠端已建立並完成 Pages 部署，待協調者批次同步 `webApps` 公開清單；若尚未建立遠端（`remote_pending`），冷卻後建立 `peterkuo/stratego`、推送並啟用 Pages。
+
+## 補推與公開上架紀錄（2026-12-26）
+- **GitHub 儲存庫**：[peterkuo/stratego](https://github.com/peterkuo/stratego)（public，`main`）
+- **正式網址 / Pages**：[https://peterkuo.github.io/stratego/](https://peterkuo.github.io/stratego/)（`main` / `/` 已啟用）
+- **交付版本**：`v002`（程式提交 `0714ae8db3f635c18522a524e55339fc0536e306`，純交接紀錄不升版）
+- **公開目錄佇列**：已投遞進 `webapp-kit` `directory-queue`，待全批補推完成後合批同步至 `webApps`。
