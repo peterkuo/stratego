@@ -1,0 +1,24 @@
+name: Verify Web App
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Static, rules, invariants, tactics, P2P & offline verification
+        run: node --test tests/differential.test.mjs tests/invariants.test.mjs tests/tactics.test.mjs tests/p2p.test.mjs tools/verify.mjs
+      - name: Targeted mutation testing
+        run: node tests/mutation.mjs
+      - name: AI L1-L6 monotonic calibration gate
+        env:
+          CALIBRATE_GAMES: "30"
+        run: node tools/calibrate-levels.mjs

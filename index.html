@@ -6,6 +6,10 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
   <meta name="description" content="Stratego — anti-cheat two-player tactical board game with Bayesian AI, SHA-256 commit-reveal P2P, study library, and endgame setup.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stratego">
+  <meta property="og:description" content="Stratego — anti-cheat two-player tactical board game with Bayesian AI, SHA-256 commit-reveal P2P, study library, and endgame setup.">
+  <meta property="og:image" content="https://peterkuo.github.io/stratego/icons/app-512.png">
   <title>Stratego</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
@@ -43,7 +47,7 @@
           <option value="6" data-text="lv6">Lv.6 Grandmaster</option>
         </select>
         <select id="language" class="top-select lang-select" aria-label="Language"></select>
-        <button id="shareBtn" type="button" class="icon-btn" aria-label="Share" title="Share">↗</button>
+        <button id="shareBtn" type="button" class="icon-btn" aria-label="Share" title="Share" aria-haspopup="dialog">↗</button>
         <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
       </div>
     </header>
@@ -264,7 +268,8 @@
       <div id="shareQrBox" class="qr-box"></div>
       <input id="shareUrlInput" type="text" readonly class="share-url-input" aria-label="Share URL">
       <div class="share-actions">
-        <button id="btnShareCopyUrl" type="button" class="btn-primary" data-text="copyLink">Copy Link</button>
+        <button id="btnNativeShare" type="button" class="btn-primary" data-text="shareAction">Share App</button>
+        <button id="btnShareCopyUrl" type="button" class="btn-ctl" data-text="copyLink">Copy Link</button>
         <button id="btnShareCopyRecord" type="button" class="btn-ctl" data-text="copyRecord">Copy Record</button>
       </div>
     </div>
@@ -288,7 +293,7 @@
   <dialog id="helpDialog" aria-labelledby="guide">
     <form method="dialog">
       <h2 id="guide" data-text="help">Help</h2>
-      <button id="close" aria-label="Close">×</button>
+      <button id="close" type="submit" class="icon-btn" aria-label="Close">×</button>
     </form>
     <section class="help-rules">
       <p data-text="helpIntro"></p>
@@ -324,6 +329,14 @@
     </footer>
   </dialog>
 
+  <div id="errorBanner" class="error-banner" role="alert" hidden>
+    <span class="error-banner-text" data-text="errNotice">Something went wrong. Your game data is safe.</span>
+    <div class="error-banner-actions">
+      <button id="errResetBtn" type="button" class="btn-sm" data-text="errReset">Reset Settings</button>
+      <button id="errReloadBtn" type="button" class="btn-sm btn-accent" data-text="errReload">Reload</button>
+      <button id="errDismissBtn" type="button" class="icon-btn" aria-label="Close">×</button>
+    </div>
+  </div>
   <div id="appToast" popover="manual" class="app-toast" role="status"></div>
 </body>
 </html>

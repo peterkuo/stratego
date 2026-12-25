@@ -6,6 +6,10 @@
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f4f1e8">
   <meta name="description" content="Stratego — anti-cheat two-player tactical board game with Bayesian AI, SHA-256 commit-reveal P2P, study library, and endgame setup.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stratego">
+  <meta property="og:description" content="Stratego — anti-cheat two-player tactical board game with Bayesian AI, SHA-256 commit-reveal P2P, study library, and endgame setup.">
+  <meta property="og:image" content="https://peterkuo.github.io/stratego/icons/app-512.png">
   <title>Stratego</title>
   <meta name="robots" content="noindex">
   <style>
@@ -14,10 +18,13 @@
   --surface: #fbf9f4;
   --surface-alt: #ece7da;
   --ink: #2c2a26;
-  --muted: #656056;
+  --muted: #5f5a50;
   --accent: #38574a;
   --accent-hover: #2c453a;
-  --border: #d5cfc0;
+  --line: #d5cfc0;
+  --border: var(--line);
+  --radius: 10px;
+  --tap-min: 44px;
   --red: #a9382e;
   --red-bg: #f7e4e2;
   --blue: #2a557c;
@@ -30,6 +37,11 @@
 }
 
 * { box-sizing: border-box; }
+
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
 
 html, body {
   margin: 0;
@@ -55,7 +67,9 @@ html, body {
   align-items: center;
   justify-content: space-between;
   gap: 8px 12px;
+  padding-bottom: 10px;
   margin-bottom: 12px;
+  border-bottom: 1px solid var(--line);
 }
 
 .brand-group {
@@ -98,9 +112,9 @@ html, body {
 }
 
 .top-select, .ctl-select, .full-select {
-  height: 36px;
-  padding: 0 8px;
-  border: 1px solid var(--border);
+  min-height: var(--tap-min);
+  padding: 0 10px;
+  border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
   color: var(--ink);
@@ -113,21 +127,25 @@ html, body {
 }
 
 .icon-btn {
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--border);
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
   color: var(--ink);
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
+  line-height: 1;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.14s ease, transform 0.08s ease;
 }
 
 .icon-btn:hover { background: var(--surface-alt); }
+.icon-btn:active { transform: translateY(1px); }
 
 /* Main 2-column layout */
 .workspace {
@@ -152,9 +170,10 @@ html, body {
   margin: 0 auto;
   aspect-ratio: 1 / 1;
   background: #8c7b60;
+  border: 1px solid rgba(44, 42, 38, 0.16);
   border-radius: 12px;
   padding: 6px;
-  box-shadow: 0 4px 14px rgba(44, 42, 38, 0.12);
+  box-shadow: 0 6px 18px rgba(44, 42, 38, 0.14);
 }
 
 .board {
@@ -243,7 +262,8 @@ html, body {
   position: absolute;
   font-size: 0.56rem;
   line-height: 1;
-  color: rgba(44, 42, 38, 0.52);
+  color: rgba(44, 42, 38, 0.64);
+  font-weight: 600;
   pointer-events: none;
 }
 .coord-file { bottom: 1px; right: 2px; }
@@ -260,7 +280,7 @@ html, body {
   justify-content: center;
   font-weight: 800;
   line-height: 1;
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 4px rgba(0, 0, 0, 0.24);
   border: 1.5px solid rgba(255, 255, 255, 0.35);
   pointer-events: none;
   position: relative;
@@ -328,9 +348,10 @@ html, body {
 /* Setup Panel */
 .setup-panel, .context-bar {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  box-shadow: 0 1px 4px rgba(44, 42, 38, 0.06);
 }
 
 .setup-panel[hidden], .context-bar[hidden] { display: none; }
@@ -367,9 +388,10 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 5px 8px;
+  min-height: 38px;
+  padding: 6px 10px;
   border-radius: 8px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   background: var(--bg);
   color: var(--ink);
   font-size: 0.82rem;
@@ -397,9 +419,10 @@ html, body {
 /* Control Column */
 .status-box, .eval-box, .history-panel {
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   padding: 10px 12px;
+  box-shadow: 0 1px 4px rgba(44, 42, 38, 0.06);
 }
 
 .status-main {
@@ -469,8 +492,9 @@ html, body {
 
 .btn-ctl, .btn-primary, .btn-sm, .mode-card, .seg-btn {
   min-width: 0;
+  min-height: var(--tap-min);
   border-radius: 8px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
   font-size: 0.86rem;
@@ -480,11 +504,13 @@ html, body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
 }
 
-.btn-sm { padding: 6px 8px; font-size: 0.82rem; }
+.btn-sm { min-height: 40px; padding: 6px 10px; font-size: 0.82rem; }
 .btn-ctl:hover, .btn-sm:hover, .mode-card:hover { background: var(--surface-alt); }
-.btn-ctl:disabled, .btn-sm:disabled, .btn-primary:disabled { opacity: 0.45; cursor: default; }
+.btn-ctl:active:not(:disabled), .btn-sm:active:not(:disabled), .btn-primary:active:not(:disabled), .mode-card:active { transform: translateY(1px); }
+.btn-ctl:disabled, .btn-sm:disabled, .btn-primary:disabled { opacity: 0.52; cursor: default; }
 
 .btn-primary, .btn-accent, .btn-ctl[aria-pressed="true"], .seg-btn.active {
   background: var(--accent);
@@ -526,12 +552,14 @@ html, body {
 
 .move-btn {
   text-align: left;
-  padding: 4px 6px;
+  min-height: 36px;
+  padding: 4px 8px;
   border: 1px solid transparent;
   border-radius: 6px;
   background: transparent;
   color: var(--ink);
   font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
   white-space: nowrap;
   overflow: hidden;
@@ -551,9 +579,10 @@ html, body {
 }
 
 .study-chip {
-  padding: 4px 8px;
+  min-height: 38px;
+  padding: 6px 10px;
   border-radius: 999px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   background: var(--bg);
   color: var(--ink);
   font-size: 0.78rem;
@@ -622,9 +651,9 @@ dialog h3 { margin: 12px 0 4px; font-size: 0.94rem; }
 }
 
 .pvp-join-row input, #studySearch, .share-url-input {
-  height: 36px;
+  min-height: var(--tap-min);
   padding: 0 10px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--bg);
   color: var(--ink);
@@ -682,11 +711,25 @@ dialog h3 { margin: 12px 0 4px; font-size: 0.94rem; }
 
 /* Help dialog webapp-kit requirements */
 #update[hidden] { display: none; }
+#update {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-min);
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #f4f1e8;
+  font-weight: 600;
+  cursor: pointer;
+}
 #offline {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 12px;
+  min-height: var(--tap-min);
+  padding: 8px 14px;
   border-radius: 8px;
   background: var(--accent);
   color: #f4f1e8;
@@ -694,13 +737,88 @@ dialog h3 { margin: 12px 0 4px; font-size: 0.94rem; }
   font-weight: 600;
   margin-top: 6px;
 }
-.help-rules p { margin: 0 0 8px; font-size: 0.86rem; line-height: 1.5; }
+#offline:hover { background: var(--accent-hover); }
+.help-rules p { margin: 0 0 8px; font-size: 0.86rem; line-height: 1.55; }
+#helpDialog p { font-size: 0.84rem; line-height: 1.5; color: var(--ink); }
+#versions {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+#versions summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+}
+.current-version { font-size: 0.82rem; color: var(--muted); margin: 4px 0; }
+#pastVersions {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#pastVersions li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  font-size: 0.82rem;
+}
+#pastVersions li > div { display: flex; gap: 8px; align-items: baseline; }
+#pastVersions li > span { display: flex; gap: 10px; }
+#pastVersions a { color: var(--accent); font-weight: 600; text-decoration: none; }
+#pastVersions a:hover { text-decoration: underline; }
+#allVersions { margin-top: 8px; min-height: 38px; }
+#helpDialog footer {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+#helpDialog footer a { color: var(--accent); font-weight: 600; }
 .other-apps-wrap { margin-top: 8px; }
+
+/* Global defensive error banner */
+.error-banner {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid #c98a82;
+  background: #f9ecea;
+  color: #5c221b;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 0 8px 24px rgba(44, 42, 38, 0.2);
+  z-index: 9998;
+}
+.error-banner[hidden] { display: none; }
+.error-banner-text { flex: 1 1 200px; min-width: 0; font-weight: 600; }
+.error-banner-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
 /* Top-layer near-trigger Toast */
 .app-toast {
   margin: 0;
-  padding: 8px 12px;
+  padding: 8px 14px;
   border-radius: 8px;
   border: 1px solid var(--accent);
   background: var(--ink);
@@ -711,6 +829,12 @@ dialog h3 { margin: 12px 0 4px; font-size: 0.94rem; }
   position: fixed;
   inset: auto;
   z-index: 9999;
+  opacity: 1;
+  transition: opacity 0.18s ease;
+}
+.app-toast.toast-hiding {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Mobile 390x844 single column, 0px overflow */
@@ -725,6 +849,33 @@ dialog h3 { margin: 12px 0 4px; font-size: 0.94rem; }
   .lang-select { min-width: 7.4rem; }
   .board-frame { max-width: 100%; padding: 4px; }
   .move-log { max-height: 180px; }
+}
+
+@media (max-width: 440px) {
+  .top-controls {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .lang-select {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 180px;
+  }
+  .piece-rank {
+    font-size: clamp(0.76rem, 3.6vw, 0.96rem);
+  }
+  .piece-sub {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
@@ -746,7 +897,7 @@ dialog h3 { margin: 12px 0 4px; font-size: 0.94rem; }
           <option value="6" data-text="lv6">Lv.6 Grandmaster</option>
         </select>
         <select id="language" class="top-select lang-select" aria-label="Language"></select>
-        <button id="shareBtn" type="button" class="icon-btn" aria-label="Share" title="Share">↗</button>
+        <button id="shareBtn" type="button" class="icon-btn" aria-label="Share" title="Share" aria-haspopup="dialog">↗</button>
         <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
       </div>
     </header>
@@ -967,7 +1118,8 @@ dialog h3 { margin: 12px 0 4px; font-size: 0.94rem; }
       <div id="shareQrBox" class="qr-box"></div>
       <input id="shareUrlInput" type="text" readonly class="share-url-input" aria-label="Share URL">
       <div class="share-actions">
-        <button id="btnShareCopyUrl" type="button" class="btn-primary" data-text="copyLink">Copy Link</button>
+        <button id="btnNativeShare" type="button" class="btn-primary" data-text="shareAction">Share App</button>
+        <button id="btnShareCopyUrl" type="button" class="btn-ctl" data-text="copyLink">Copy Link</button>
         <button id="btnShareCopyRecord" type="button" class="btn-ctl" data-text="copyRecord">Copy Record</button>
       </div>
     </div>
@@ -991,7 +1143,7 @@ dialog h3 { margin: 12px 0 4px; font-size: 0.94rem; }
   <dialog id="helpDialog" aria-labelledby="guide">
     <form method="dialog">
       <h2 id="guide" data-text="help">Help</h2>
-      <button id="close" aria-label="Close">×</button>
+      <button id="close" type="submit" class="icon-btn" aria-label="Close">×</button>
     </form>
     <section class="help-rules">
       <p data-text="helpIntro"></p>
@@ -1027,9 +1179,17 @@ SOFTWARE.</pre></details>
     </footer>
   </dialog>
 
+  <div id="errorBanner" class="error-banner" role="alert" hidden>
+    <span class="error-banner-text" data-text="errNotice">Something went wrong. Your game data is safe.</span>
+    <div class="error-banner-actions">
+      <button id="errResetBtn" type="button" class="btn-sm" data-text="errReset">Reset Settings</button>
+      <button id="errReloadBtn" type="button" class="btn-sm btn-accent" data-text="errReload">Reload</button>
+      <button id="errDismissBtn" type="button" class="icon-btn" aria-label="Close">×</button>
+    </div>
+  </div>
   <div id="appToast" popover="manual" class="app-toast" role="status"></div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1197,7 +1357,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Share App",
+    "shareText": "Stratego — anti-cheat tactical board game with Bayesian AI & offline support.",
+    "errNotice": "Something went wrong. Your saved data is safe.",
+    "errReset": "Reset Settings",
+    "errReload": "Reload"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -1361,7 +1526,12 @@ const messages = {
     "r7": "少校",
     "r8": "上校",
     "r9": "將軍",
-    "r10": "元帥"
+    "r10": "元帥",
+    "shareAction": "分享本頁",
+    "shareText": "陸軍棋 Stratego — 防作弊 P2P、貝氏 AI 與離線可玩的經典戰術棋類。",
+    "errNotice": "發生未預期錯誤，已儲存的資料不受影響。",
+    "errReset": "重設設定",
+    "errReload": "重新載入"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -1525,7 +1695,12 @@ const messages = {
     "r7": "少校",
     "r8": "上校",
     "r9": "将军",
-    "r10": "元帅"
+    "r10": "元帅",
+    "shareAction": "分享本页",
+    "shareText": "陆军棋 Stratego — 防作弊 P2P、贝叶斯 AI 与离线可玩的经典战术棋类。",
+    "errNotice": "发生未预期错误，已保存的数据不受影响。",
+    "errReset": "重设设置",
+    "errReload": "重新加载"
   },
   "ja": {
     "name": "日本語",
@@ -1689,7 +1864,12 @@ const messages = {
     "r7": "少佐",
     "r8": "大佐",
     "r9": "将軍",
-    "r10": "元帥"
+    "r10": "元帥",
+    "shareAction": "アプリを共有",
+    "shareText": "ストラテゴ — 不正防止 P2P・ベイズ AI・オフライン対応の戦術ボードゲーム。",
+    "errNotice": "予期しないエラーが発生しました。保存データは安全です。",
+    "errReset": "設定をリセット",
+    "errReload": "再読み込み"
   },
   "ko": {
     "name": "한국어",
@@ -1853,7 +2033,12 @@ const messages = {
     "r7": "소령",
     "r8": "대령",
     "r9": "장군",
-    "r10": "원수"
+    "r10": "원수",
+    "shareAction": "앱 공유",
+    "shareText": "스트라테고 — 부정 방지 P2P, 베이지안 AI, 오프라인 지원 전술 보드게임.",
+    "errNotice": "예기치 않은 오류가 발생했습니다. 저장된 데이터는 안전합니다.",
+    "errReset": "설정 초기화",
+    "errReload": "새로 고침"
   },
   "es": {
     "name": "Español",
@@ -2017,7 +2202,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Compartir",
+    "shareText": "Stratego — juego táctico antitrampas con IA bayesiana y modo sin conexión.",
+    "errNotice": "Algo salió mal. Tus datos guardados están a salvo.",
+    "errReset": "Restablecer",
+    "errReload": "Recargar"
   },
   "pt": {
     "name": "Português",
@@ -2181,7 +2371,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Compartilhar",
+    "shareText": "Stratego — jogo tático antitrapaça com IA bayesiana e modo offline.",
+    "errNotice": "Algo deu errado. Seus dados salvos estão seguros.",
+    "errReset": "Redefinir",
+    "errReload": "Recarregar"
   },
   "fr": {
     "name": "Français",
@@ -2345,7 +2540,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Partager",
+    "shareText": "Stratego — jeu tactique anti-triche avec IA bayésienne et mode hors ligne.",
+    "errNotice": "Une erreur est survenue. Vos données sont en sécurité.",
+    "errReset": "Réinitialiser",
+    "errReload": "Recharger"
   },
   "de": {
     "name": "Deutsch",
@@ -2509,7 +2709,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Teilen",
+    "shareText": "Stratego — betrugssicheres Taktikspiel mit Bayes-KI und Offline-Modus.",
+    "errNotice": "Etwas ist schiefgelaufen. Deine gespeicherten Daten sind sicher.",
+    "errReset": "Zurücksetzen",
+    "errReload": "Neu laden"
   },
   "it": {
     "name": "Italiano",
@@ -2673,7 +2878,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Condividi",
+    "shareText": "Stratego — gioco tattico anti-trucco con IA bayesiana e modalità offline.",
+    "errNotice": "Si è verificato un errore. I tuoi dati salvati sono al sicuro.",
+    "errReset": "Reimposta",
+    "errReload": "Ricarica"
   },
   "ru": {
     "name": "Русский",
@@ -2837,7 +3047,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Поделиться",
+    "shareText": "Стратего — тактическая игра с защитой от читов, байесовским ИИ и офлайн-режимом.",
+    "errNotice": "Произошла ошибка. Сохранённые данные в безопасности.",
+    "errReset": "Сбросить",
+    "errReload": "Обновить"
   },
   "tr": {
     "name": "Türkçe",
@@ -3001,7 +3216,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Paylaş",
+    "shareText": "Stratego — hile korumalı, Bayes yapay zekalı ve çevrimdışı taktik tahta oyunu.",
+    "errNotice": "Beklenmeyen bir hata oluştu. Kayıtlı verileriniz güvende.",
+    "errReset": "Ayarları sıfırla",
+    "errReload": "Yenile"
   },
   "ar": {
     "name": "العربية",
@@ -3165,7 +3385,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "مشاركة",
+    "shareText": "ستراتيجو — لعبة تكتيكية مضادة للغش مع ذكاء بايزي ودعم العمل دون اتصال.",
+    "errNotice": "حدث خطأ غير متوقع. بياناتك المحفوظة آمنة.",
+    "errReset": "إعادة الضبط",
+    "errReload": "إعادة التحميل"
   },
   "hi": {
     "name": "हिन्दी",
@@ -3329,7 +3554,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "शेयर करें",
+    "shareText": "स्ट्रैटेगो — एंटी-चीट P2P, बेयसियन AI और ऑफ़लाइन समर्थन वाला रणनीतिक बोर्ड गेम।",
+    "errNotice": "कुछ गलत हो गया। आपका सहेजा गया डेटा सुरक्षित है।",
+    "errReset": "सेटिंग रीसेट करें",
+    "errReload": "पुनः लोड करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -3493,7 +3723,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "শেয়ার করুন",
+    "shareText": "স্ট্র্যাটেগো — অ্যান্টি-চিট P2P, বেইজিয়ান AI এবং অফলাইন সমর্থিত কৌশলগত বোর্ড গেম।",
+    "errNotice": "একটি অপ্রত্যাশিত ত্রুটি হয়েছে। আপনার সংরক্ষিত ডেটা নিরাপদ।",
+    "errReset": "সেটিংস রিসেট",
+    "errReload": "পুনরায় লোড"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -3657,7 +3892,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Bagikan",
+    "shareText": "Stratego — gim papan taktis anti-curang dengan AI Bayesian dan mode luring.",
+    "errNotice": "Terjadi kesalahan. Data tersimpan Anda aman.",
+    "errReset": "Atur ulang",
+    "errReload": "Muat ulang"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -3821,7 +4061,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Chia sẻ",
+    "shareText": "Stratego — cờ chiến thuật chống gian lận với AI Bayes và chơi ngoại tuyến.",
+    "errNotice": "Đã xảy ra lỗi. Dữ liệu đã lưu của bạn vẫn an toàn.",
+    "errReset": "Đặt lại",
+    "errReload": "Tải lại"
   },
   "th": {
     "name": "ไทย",
@@ -3985,7 +4230,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "แชร์แอป",
+    "shareText": "Stratego — เกมกระดานกลยุทธ์กันโกงพร้อม AI เบย์เซียนและเล่นออฟไลน์ได้",
+    "errNotice": "เกิดข้อผิดพลาด ข้อมูลที่บันทึกไว้ยังปลอดภัย",
+    "errReset": "รีเซ็ตการตั้งค่า",
+    "errReload": "โหลดใหม่"
   }
 };
 
@@ -7275,7 +7525,26 @@ return exports.encodeQR;
 
   const STORAGE_LANG = 'stratego:lang';
   const STORAGE_STATE = 'stratego:state:v1';
+  const STATE_SCHEMA_VERSION = 1;
+  const CANONICAL_URL = 'https://peterkuo.github.io/stratego/';
+  const VALID_ASSIST_MODES = ['off', 'both', 'R', 'B'];
   const RANKS_ORDER = ['10', '9', '8', '7', '6', '5', '4', '3', '2', '1', 'B', 'F'];
+
+  function safeGetItem(key) {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function safeSetItem(key, value) {
+    try { localStorage.setItem(key, value); } catch {}
+  }
+  function safeRemoveItem(key) {
+    try { localStorage.removeItem(key); } catch {}
+  }
+  function getCleanBaseUrl() {
+    if (/^https?:$/.test(location.protocol) && location.origin && location.origin !== 'null') {
+      return location.origin + location.pathname;
+    }
+    return CANONICAL_URL;
+  }
 
   let currentLang = 'en';
   let mode = 'ai'; // 'ai' | 'local' | 'pvp' | 'study' | 'endgame'
@@ -7354,11 +7623,15 @@ return exports.encodeQR;
     return t('assistOff');
   }
 
-  // ---- Top-layer Near-Trigger Toast ----
+  // ---- Top-layer Near-Trigger Toast (~1.8s smooth fade, zero layout shift) ----
   let toastTimer = null;
+  let toastFadeTimer = null;
   function showToast(msg, anchorEl) {
     const el = $('appToast');
     if (!el) return;
+    if (toastTimer) clearTimeout(toastTimer);
+    if (toastFadeTimer) clearTimeout(toastFadeTimer);
+    el.classList.remove('toast-hiding');
     el.textContent = msg;
     try {
       if (el.matches(':popover-open')) el.hidePopover();
@@ -7380,10 +7653,13 @@ return exports.encodeQR;
       el.style.left = Math.max(8, (vw - (el.offsetWidth || 160)) / 2) + 'px';
       el.style.top = '56px';
     }
-    if (toastTimer) clearTimeout(toastTimer);
+    toastFadeTimer = setTimeout(() => {
+      el.classList.add('toast-hiding');
+    }, 1620);
     toastTimer = setTimeout(() => {
       try { if (el.matches(':popover-open')) el.hidePopover(); } catch { el.style.display = 'none'; }
-    }, 2200);
+      el.classList.remove('toast-hiding');
+    }, 1800);
   }
 
   // ---- QR Helper (Direct QrEncode(url, 'svg') call) ----
@@ -7427,8 +7703,7 @@ return exports.encodeQR;
 
     const params = new URLSearchParams(location.search);
     const paramLang = matchLanguage(params.get('lang'));
-    let saved = null;
-    try { saved = localStorage.getItem(STORAGE_LANG); } catch {}
+    const saved = safeGetItem(STORAGE_LANG);
     if (paramLang) {
       currentLang = paramLang;
       sel.value = paramLang;
@@ -7443,7 +7718,7 @@ return exports.encodeQR;
 
     sel.addEventListener('change', () => {
       const v = sel.value;
-      try { localStorage.setItem(STORAGE_LANG, v); } catch {}
+      safeSetItem(STORAGE_LANG, v);
       currentLang = v === 'auto' ? detectLanguage(navigator.languages, navigator.language) : v;
       applyTranslations();
       renderAll();
@@ -7465,6 +7740,22 @@ return exports.encodeQR;
     if (verEl && typeof RELEASE === 'string') {
       verEl.textContent = RELEASE + ' by TaiOne';
     }
+    const shareBtn = $('shareBtn');
+    if (shareBtn) {
+      shareBtn.setAttribute('aria-label', t('shareTitle'));
+      shareBtn.setAttribute('title', t('shareTitle'));
+    }
+    const helpBtn = $('help');
+    if (helpBtn) helpBtn.setAttribute('aria-label', t('help'));
+    const langSel = $('language');
+    if (langSel) langSel.setAttribute('aria-label', t('language'));
+    for (const closeBtn of document.querySelectorAll('dialog button[aria-label]')) {
+      if (closeBtn.id === 'close' || closeBtn.getAttribute('type') === 'submit' || closeBtn.id === 'errDismissBtn') {
+        closeBtn.setAttribute('aria-label', t('close'));
+      }
+    }
+    const errDismiss = $('errDismissBtn');
+    if (errDismiss) errDismiss.setAttribute('aria-label', t('close'));
     const other = $('otherApps');
     if (other) {
       other.setAttribute('href', 'https://peterkuo.github.io/webApps/');
@@ -8155,8 +8446,9 @@ return exports.encodeQR;
       }
     });
 
-    boardEl.addEventListener('pointerup', e => {
+    const handlePointerEnd = e => {
       for (const prev of boardEl.querySelectorAll('.drag-over')) prev.classList.remove('drag-over');
+      if (dragFromSq === null && pointerDownSq === null) return;
       const el = document.elementFromPoint(e.clientX, e.clientY);
       const cell = el && el.closest && el.closest('.cell');
       const dropSq = cell && !cell.classList.contains('lake') ? Number(cell.dataset.sq) : null;
@@ -8175,14 +8467,25 @@ return exports.encodeQR;
         return;
       }
 
+      const wasInsideBoard = Boolean(cell);
       dragFromSq = null;
       if (pointerDownSq !== null) {
         const clickSq = pointerDownSq;
         pointerDownSq = null;
-        if (mode === 'endgame') handleEndgameClick(clickSq);
-        else if (state.phase === 'setup') handleSetupClick(clickSq);
-        else handlePlayClick(clickSq);
+        if (wasInsideBoard && !movedDuringDrag) {
+          if (mode === 'endgame') handleEndgameClick(clickSq);
+          else if (state.phase === 'setup') handleSetupClick(clickSq);
+          else handlePlayClick(clickSq);
+        }
       }
+    };
+
+    document.addEventListener('pointerup', handlePointerEnd);
+    document.addEventListener('pointercancel', () => {
+      for (const prev of boardEl.querySelectorAll('.drag-over')) prev.classList.remove('drag-over');
+      dragFromSq = null;
+      pointerDownSq = null;
+      movedDuringDrag = false;
     });
   }
 
@@ -8442,16 +8745,17 @@ return exports.encodeQR;
   function showPvpRoomInfo(code) {
     $('pvpRoomInfo').hidden = false;
     $('roomCodeText').textContent = code;
-    const base = location.origin + location.pathname;
+    const base = getCleanBaseUrl();
     const joinUrl = base + '?room=' + code;
     renderQR($('pvpQrBox'), joinUrl);
   }
 
-  // ---- Save / Restore Local State ----
+  // ---- Save / Restore State (schemaVersion + safe migration/fallback) ----
   function saveLocalState() {
     if (mode === 'pvp' || mode === 'study' || mode === 'endgame') return;
     try {
-      localStorage.setItem(STORAGE_STATE, JSON.stringify({
+      safeSetItem(STORAGE_STATE, JSON.stringify({
+        schemaVersion: STATE_SCHEMA_VERSION,
         mode, variant, aiLevel, assistMode,
         code: Engine.encodePosition(state, { viewer: 'omniscient' }),
         phase: state.phase
@@ -8483,22 +8787,30 @@ return exports.encodeQR;
       } catch {}
     }
     try {
-      const raw = localStorage.getItem(STORAGE_STATE);
+      const raw = safeGetItem(STORAGE_STATE);
       if (raw) {
         const saved = JSON.parse(raw);
-        if (saved && saved.code && saved.phase === 'playing') {
-          mode = saved.mode === 'local' ? 'local' : 'ai';
-          variant = saved.variant === 'quick' ? 'quick' : 'standard';
-          aiLevel = Number(saved.aiLevel) || 3;
-          assistMode = saved.assistMode || 'off';
-          $('levelSelect').value = String(aiLevel);
-          $('assistSelect').value = assistMode;
-          state = Engine.decodePosition(saved.code);
-          renderAll();
-          return true;
+        if (saved && typeof saved === 'object') {
+          const schema = saved.schemaVersion === undefined ? 1 : Number(saved.schemaVersion);
+          if (Number.isInteger(schema) && schema >= 1 && schema <= STATE_SCHEMA_VERSION &&
+              typeof saved.code === 'string' && saved.phase === 'playing') {
+            const restored = Engine.decodePosition(saved.code);
+            mode = saved.mode === 'local' ? 'local' : 'ai';
+            variant = saved.variant === 'quick' ? 'quick' : 'standard';
+            const parsedLv = Math.round(Number(saved.aiLevel));
+            aiLevel = parsedLv >= 1 && parsedLv <= 6 ? parsedLv : 3;
+            assistMode = VALID_ASSIST_MODES.includes(saved.assistMode) ? saved.assistMode : 'off';
+            $('levelSelect').value = String(aiLevel);
+            $('assistSelect').value = assistMode;
+            state = restored;
+            renderAll();
+            return true;
+          }
         }
       }
-    } catch {}
+    } catch {
+      safeRemoveItem(STORAGE_STATE);
+    }
     return false;
   }
 
@@ -8543,6 +8855,7 @@ return exports.encodeQR;
       }
       selectedSq = null;
       lastCombatMsg = '';
+      saveLocalState();
       renderAll();
     });
 
@@ -8555,6 +8868,7 @@ return exports.encodeQR;
         Engine.redoMove(state);
       }
       selectedSq = null;
+      saveLocalState();
       renderAll();
     });
 
@@ -8598,6 +8912,7 @@ return exports.encodeQR;
         if (env) pvpCtrl.sendRawEnvelope(env);
         if (pvpRole === 'host') pvpCtrl.broadcastSpectators(state);
       }
+      saveLocalState();
       renderAll();
     });
 
@@ -8736,11 +9051,11 @@ return exports.encodeQR;
       if (ctrl) ctrl.joinRoom(code, true).then(() => $('modeDialog').close()).catch(err => showToast(err.message));
     });
     $('btnCopyRoomLink').addEventListener('click', e => {
-      const url = location.origin + location.pathname + '?room=' + pvpRoomCode;
+      const url = getCleanBaseUrl() + '?room=' + pvpRoomCode;
       copyText(url, e.currentTarget);
     });
     $('btnCopySpecLink').addEventListener('click', e => {
-      const url = location.origin + location.pathname + '?room=' + pvpRoomCode + '&spectate=1';
+      const url = getCleanBaseUrl() + '?room=' + pvpRoomCode + '&spectate=1';
       copyText(url, e.currentTarget);
     });
     $('btnLeaveRoom').addEventListener('click', () => {
@@ -8804,6 +9119,7 @@ return exports.encodeQR;
       mode = 'ai';
       localPlayerSide = first;
       Engine.startMatch(state, first);
+      saveLocalState();
       renderAll();
     });
 
@@ -8848,6 +9164,7 @@ return exports.encodeQR;
           mode = 'ai';
         }
         $('ioDialog').close();
+        saveLocalState();
         renderAll();
         showToast(t('imported'), $('btnIO'));
       } catch {
@@ -8855,9 +9172,9 @@ return exports.encodeQR;
       }
     });
 
-    // Independent Share Dialog
+    // Independent Share Dialog (R053: native share / clean URL fallback + QR + record)
     $('shareBtn').addEventListener('click', () => {
-      const base = location.origin + location.pathname;
+      const base = getCleanBaseUrl();
       let shareUrl;
       if (mode === 'pvp' && pvpRoomCode) {
         shareUrl = base + '?room=' + pvpRoomCode;
@@ -8869,11 +9186,68 @@ return exports.encodeQR;
       renderQR($('shareQrBox'), shareUrl);
       $('shareDialog').showModal();
     });
+    $('btnNativeShare').addEventListener('click', e => {
+      const anchor = e.currentTarget;
+      const cleanUrl = getCleanBaseUrl();
+      if (navigator.share) {
+        navigator.share({
+          title: t('appTitle'),
+          text: t('shareText'),
+          url: cleanUrl
+        }).catch(err => {
+          if (err && err.name === 'AbortError') return;
+          copyText(cleanUrl, anchor);
+        });
+      } else {
+        copyText(cleanUrl, anchor);
+      }
+    });
     $('btnShareCopyUrl').addEventListener('click', e => copyText($('shareUrlInput').value, e.currentTarget));
     $('btnShareCopyRecord').addEventListener('click', e => copyText(Engine.exportGameText(state, { viewer: getViewerSide() }), e.currentTarget));
 
     // Help Dialog
     $('help').addEventListener('click', () => $('helpDialog').showModal());
+
+    // Error escape hatch controls
+    const errReset = $('errResetBtn');
+    if (errReset) errReset.addEventListener('click', () => {
+      safeRemoveItem(STORAGE_STATE);
+      safeRemoveItem(STORAGE_LANG);
+      history.go(0);
+    });
+    const errReload = $('errReloadBtn');
+    if (errReload) errReload.addEventListener('click', () => history.go(0));
+    const errDismiss = $('errDismissBtn');
+    if (errDismiss) errDismiss.addEventListener('click', () => {
+      const banner = $('errorBanner');
+      if (banner) banner.hidden = true;
+    });
+
+    // Global keyboard shortcuts: '?' opens Help, 'Esc' clears selection when no dialog open
+    document.addEventListener('keydown', e => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      const editable = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+      if (e.key === '?' && !editable) {
+        const helpDlg = $('helpDialog');
+        if (helpDlg && !helpDlg.open) {
+          e.preventDefault();
+          helpDlg.showModal();
+        }
+        return;
+      }
+      if (e.key === 'Escape' && !document.querySelector('dialog[open]')) {
+        if (selectedSq !== null || egEraseMode) {
+          selectedSq = null;
+          if (egEraseMode) {
+            egEraseMode = false;
+            const eraseBtn = $('egErase');
+            if (eraseBtn) eraseBtn.setAttribute('aria-pressed', 'false');
+          }
+          renderAll();
+        }
+      }
+    });
   }
 
   function copyText(text, anchor) {
@@ -8894,6 +9268,15 @@ return exports.encodeQR;
     try { document.execCommand('copy'); showToast(t('copied'), anchor); } catch {}
     ta.remove();
   }
+
+  function showErrorBanner(err) {
+    if (err && (err.name === 'AbortError' || /ResizeObserver/i.test(String(err.message || err)))) return;
+    const banner = $('errorBanner');
+    if (banner) banner.hidden = false;
+  }
+
+  window.addEventListener('error', event => showErrorBanner(event && (event.error || event.message)));
+  window.addEventListener('unhandledrejection', event => showErrorBanner(event && event.reason));
 
   // ---- Init ----
   function init() {

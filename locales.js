@@ -163,7 +163,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Share App",
+    "shareText": "Stratego — anti-cheat tactical board game with Bayesian AI & offline support.",
+    "errNotice": "Something went wrong. Your saved data is safe.",
+    "errReset": "Reset Settings",
+    "errReload": "Reload"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -327,7 +332,12 @@ const messages = {
     "r7": "少校",
     "r8": "上校",
     "r9": "將軍",
-    "r10": "元帥"
+    "r10": "元帥",
+    "shareAction": "分享本頁",
+    "shareText": "陸軍棋 Stratego — 防作弊 P2P、貝氏 AI 與離線可玩的經典戰術棋類。",
+    "errNotice": "發生未預期錯誤，已儲存的資料不受影響。",
+    "errReset": "重設設定",
+    "errReload": "重新載入"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -491,7 +501,12 @@ const messages = {
     "r7": "少校",
     "r8": "上校",
     "r9": "将军",
-    "r10": "元帅"
+    "r10": "元帅",
+    "shareAction": "分享本页",
+    "shareText": "陆军棋 Stratego — 防作弊 P2P、贝叶斯 AI 与离线可玩的经典战术棋类。",
+    "errNotice": "发生未预期错误，已保存的数据不受影响。",
+    "errReset": "重设设置",
+    "errReload": "重新加载"
   },
   "ja": {
     "name": "日本語",
@@ -655,7 +670,12 @@ const messages = {
     "r7": "少佐",
     "r8": "大佐",
     "r9": "将軍",
-    "r10": "元帥"
+    "r10": "元帥",
+    "shareAction": "アプリを共有",
+    "shareText": "ストラテゴ — 不正防止 P2P・ベイズ AI・オフライン対応の戦術ボードゲーム。",
+    "errNotice": "予期しないエラーが発生しました。保存データは安全です。",
+    "errReset": "設定をリセット",
+    "errReload": "再読み込み"
   },
   "ko": {
     "name": "한국어",
@@ -819,7 +839,12 @@ const messages = {
     "r7": "소령",
     "r8": "대령",
     "r9": "장군",
-    "r10": "원수"
+    "r10": "원수",
+    "shareAction": "앱 공유",
+    "shareText": "스트라테고 — 부정 방지 P2P, 베이지안 AI, 오프라인 지원 전술 보드게임.",
+    "errNotice": "예기치 않은 오류가 발생했습니다. 저장된 데이터는 안전합니다.",
+    "errReset": "설정 초기화",
+    "errReload": "새로 고침"
   },
   "es": {
     "name": "Español",
@@ -983,7 +1008,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Compartir",
+    "shareText": "Stratego — juego táctico antitrampas con IA bayesiana y modo sin conexión.",
+    "errNotice": "Algo salió mal. Tus datos guardados están a salvo.",
+    "errReset": "Restablecer",
+    "errReload": "Recargar"
   },
   "pt": {
     "name": "Português",
@@ -1147,7 +1177,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Compartilhar",
+    "shareText": "Stratego — jogo tático antitrapaça com IA bayesiana e modo offline.",
+    "errNotice": "Algo deu errado. Seus dados salvos estão seguros.",
+    "errReset": "Redefinir",
+    "errReload": "Recarregar"
   },
   "fr": {
     "name": "Français",
@@ -1311,7 +1346,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Partager",
+    "shareText": "Stratego — jeu tactique anti-triche avec IA bayésienne et mode hors ligne.",
+    "errNotice": "Une erreur est survenue. Vos données sont en sécurité.",
+    "errReset": "Réinitialiser",
+    "errReload": "Recharger"
   },
   "de": {
     "name": "Deutsch",
@@ -1475,7 +1515,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Teilen",
+    "shareText": "Stratego — betrugssicheres Taktikspiel mit Bayes-KI und Offline-Modus.",
+    "errNotice": "Etwas ist schiefgelaufen. Deine gespeicherten Daten sind sicher.",
+    "errReset": "Zurücksetzen",
+    "errReload": "Neu laden"
   },
   "it": {
     "name": "Italiano",
@@ -1639,7 +1684,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Condividi",
+    "shareText": "Stratego — gioco tattico anti-trucco con IA bayesiana e modalità offline.",
+    "errNotice": "Si è verificato un errore. I tuoi dati salvati sono al sicuro.",
+    "errReset": "Reimposta",
+    "errReload": "Ricarica"
   },
   "ru": {
     "name": "Русский",
@@ -1803,7 +1853,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Поделиться",
+    "shareText": "Стратего — тактическая игра с защитой от читов, байесовским ИИ и офлайн-режимом.",
+    "errNotice": "Произошла ошибка. Сохранённые данные в безопасности.",
+    "errReset": "Сбросить",
+    "errReload": "Обновить"
   },
   "tr": {
     "name": "Türkçe",
@@ -1967,7 +2022,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Paylaş",
+    "shareText": "Stratego — hile korumalı, Bayes yapay zekalı ve çevrimdışı taktik tahta oyunu.",
+    "errNotice": "Beklenmeyen bir hata oluştu. Kayıtlı verileriniz güvende.",
+    "errReset": "Ayarları sıfırla",
+    "errReload": "Yenile"
   },
   "ar": {
     "name": "العربية",
@@ -2131,7 +2191,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "مشاركة",
+    "shareText": "ستراتيجو — لعبة تكتيكية مضادة للغش مع ذكاء بايزي ودعم العمل دون اتصال.",
+    "errNotice": "حدث خطأ غير متوقع. بياناتك المحفوظة آمنة.",
+    "errReset": "إعادة الضبط",
+    "errReload": "إعادة التحميل"
   },
   "hi": {
     "name": "हिन्दी",
@@ -2295,7 +2360,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "शेयर करें",
+    "shareText": "स्ट्रैटेगो — एंटी-चीट P2P, बेयसियन AI और ऑफ़लाइन समर्थन वाला रणनीतिक बोर्ड गेम।",
+    "errNotice": "कुछ गलत हो गया। आपका सहेजा गया डेटा सुरक्षित है।",
+    "errReset": "सेटिंग रीसेट करें",
+    "errReload": "पुनः लोड करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -2459,7 +2529,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "শেয়ার করুন",
+    "shareText": "স্ট্র্যাটেগো — অ্যান্টি-চিট P2P, বেইজিয়ান AI এবং অফলাইন সমর্থিত কৌশলগত বোর্ড গেম।",
+    "errNotice": "একটি অপ্রত্যাশিত ত্রুটি হয়েছে। আপনার সংরক্ষিত ডেটা নিরাপদ।",
+    "errReset": "সেটিংস রিসেট",
+    "errReload": "পুনরায় লোড"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -2623,7 +2698,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Bagikan",
+    "shareText": "Stratego — gim papan taktis anti-curang dengan AI Bayesian dan mode luring.",
+    "errNotice": "Terjadi kesalahan. Data tersimpan Anda aman.",
+    "errReset": "Atur ulang",
+    "errReload": "Muat ulang"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -2787,7 +2867,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "Chia sẻ",
+    "shareText": "Stratego — cờ chiến thuật chống gian lận với AI Bayes và chơi ngoại tuyến.",
+    "errNotice": "Đã xảy ra lỗi. Dữ liệu đã lưu của bạn vẫn an toàn.",
+    "errReset": "Đặt lại",
+    "errReload": "Tải lại"
   },
   "th": {
     "name": "ไทย",
@@ -2951,7 +3036,12 @@ const messages = {
     "r7": "Maj",
     "r8": "Col",
     "r9": "Gen",
-    "r10": "Mar"
+    "r10": "Mar",
+    "shareAction": "แชร์แอป",
+    "shareText": "Stratego — เกมกระดานกลยุทธ์กันโกงพร้อม AI เบย์เซียนและเล่นออฟไลน์ได้",
+    "errNotice": "เกิดข้อผิดพลาด ข้อมูลที่บันทึกไว้ยังปลอดภัย",
+    "errReset": "รีเซ็ตการตั้งค่า",
+    "errReload": "โหลดใหม่"
   }
 };
 
