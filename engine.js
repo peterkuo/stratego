@@ -84,7 +84,7 @@
   }
 
   function isMovableRank(rank) {
-    return rank !== 'F' && rank !== 'B';
+    return rank !== null && rank !== undefined && rank !== 'F' && rank !== 'B';
   }
 
   function resolveCombat(attRank, defRank) {
@@ -798,23 +798,27 @@
     const state = createEmptyState(variant);
     state.turn = turn;
     state.phase = 'playing';
+    let hasHiddenUnknowns = false;
     const items = parts[3] ? parts[3].split(',').filter(Boolean) : [];
     for (const item of items) {
       const m = /^(\d{1,2}):([RB])(10|[1-9FB?])(r?)(m?)$/.exec(item.trim());
       if (!m) throw new Error('Malformed piece token: ' + item);
       const sq = Number(m[1]);
       if (sq < 0 || sq >= BOARD_SIZE || isLake(sq)) throw new Error('Invalid square: ' + sq);
+      const isUnknown = m[3] === '?';
+      if (isUnknown) hasHiddenUnknowns = true;
       state.board[sq] = {
         id: m[2] + state.nextId++,
         side: m[2],
-        rank: m[3] === '?' ? '4' : m[3],
+        rank: isUnknown ? null : m[3],
         revealed: m[4] === 'r',
         moved: m[5] === 'm',
         originSq: sq
       };
     }
+    state.hasHiddenUnknowns = hasHiddenUnknowns;
     state.initialBoard = state.board.map(clonePiece);
-    if (generateLegalMoves(state, state.turn).length === 0) {
+    if (!hasHiddenUnknowns && generateLegalMoves(state, state.turn).length === 0) {
       state.phase = 'over';
       state.winner = otherSide(state.turn);
       state.winReason = 'no_moves';

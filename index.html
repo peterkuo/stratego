@@ -105,20 +105,6 @@
             </div>
           </div>
         </div>
-
-        <div id="setupPanel" class="setup-panel" hidden>
-          <div class="setup-head">
-            <span id="setupCount" class="setup-count"></span>
-            <div class="setup-actions">
-              <select id="templateSelect" aria-label="Formation Template"></select>
-              <button id="btnRandomSetup" type="button" class="btn-sm" data-text="randomSetup">Random</button>
-              <button id="btnClearSetup" type="button" class="btn-sm" data-text="clear">Clear</button>
-              <button id="btnReadyBattle" type="button" class="btn-primary" data-text="readyBattle">Start Battle</button>
-            </div>
-          </div>
-          <div id="setupTray" class="setup-tray"></div>
-          <p class="setup-hint" data-text="setupHint">Tap pieces to place or swap, or drag directly on the board.</p>
-        </div>
       </section>
 
       <aside class="control-column">
@@ -131,47 +117,67 @@
           <div id="pvpBanner" class="pvp-banner" hidden></div>
         </div>
 
-        <div id="evalBox" class="eval-box" hidden>
-          <div class="eval-head">
-            <span id="evalLabel" data-text="evalTitle">Evaluation</span>
-            <strong id="evalPct">50%</strong>
+        <div id="setupPanel" class="setup-panel" hidden>
+          <div class="setup-head">
+            <span id="setupCount" class="setup-count"></span>
+            <div class="setup-actions">
+              <select id="templateSelect" class="ctl-select" aria-label="Formation Template"></select>
+              <button id="btnRandomSetup" type="button" class="btn-sm" data-text="randomSetup">Random</button>
+              <button id="btnClearSetup" type="button" class="btn-sm" data-text="clear">Clear</button>
+            </div>
           </div>
-          <div class="eval-bar-track"><div id="evalBarFill" class="eval-bar-fill" style="width:50%"></div></div>
-          <div id="evalDetail" class="eval-detail"></div>
+          <div id="setupTray" class="setup-tray"></div>
+          <button id="btnReadyBattle" type="button" class="btn-primary setup-start-btn" data-text="readyBattle">Start Battle</button>
+          <p class="setup-hint" data-text="setupHint">Tap pieces to place or swap, or drag directly on the board.</p>
         </div>
 
-        <div class="btn-group move-group">
-          <button id="btnUndo" type="button" class="btn-ctl" data-text="undo">↶ Undo</button>
-          <button id="btnForward" type="button" class="btn-ctl" data-text="forward">↷ Forward</button>
-          <button id="btnFlip" type="button" class="btn-ctl" data-text="flip">⇅ Flip</button>
-        </div>
+        <div id="battleControls" class="battle-controls">
+          <div id="evalBox" class="eval-box" hidden>
+            <div class="eval-head">
+              <span id="evalLabel" data-text="evalTitle">Evaluation</span>
+              <div class="eval-head-right">
+                <select id="evalLevelSelect" class="ctl-select eval-level-select" aria-label="Evaluation Strength">
+                  <option value="6" data-text="evalLv6">Eval Lv.6</option>
+                  <option value="5" data-text="evalLv5">Eval Lv.5</option>
+                  <option value="4" data-text="evalLv4">Eval Lv.4</option>
+                </select>
+                <strong id="evalPct">50%</strong>
+              </div>
+            </div>
+            <div class="eval-bar-track"><div id="evalBarFill" class="eval-bar-fill" style="width:50%"></div></div>
+            <div id="evalDetail" class="eval-detail"></div>
+          </div>
 
-        <div class="btn-group eval-group">
-          <button id="btnEval" type="button" class="btn-ctl" aria-pressed="false" data-text="evalBtn">◎ Evaluate</button>
-          <select id="evalLevelSelect" class="ctl-select" aria-label="Evaluation Strength">
-            <option value="6" data-text="evalLv6">Eval Lv.6</option>
-            <option value="5" data-text="evalLv5">Eval Lv.5</option>
-            <option value="4" data-text="evalLv4">Eval Lv.4</option>
-          </select>
+          <div class="btn-group move-group">
+            <button id="btnUndo" type="button" class="btn-ctl" data-text="undo">↶ Undo</button>
+            <button id="btnForward" type="button" class="btn-ctl" data-text="forward">↷ Forward</button>
+            <button id="btnFlip" type="button" class="btn-ctl" data-text="flip">⇅ Flip</button>
+          </div>
+
+          <div class="btn-group eval-group">
+            <button id="btnEval" type="button" class="btn-ctl" aria-pressed="false" data-text="evalBtn">◎ Evaluate</button>
+          </div>
         </div>
 
         <div class="btn-group primary-group">
-          <button id="btnNewGame" type="button" class="btn-ctl btn-accent" data-text="newGame">↺ New Game</button>
+          <button id="btnNewGame" type="button" class="btn-ctl" data-text="newGame">↺ New Game</button>
           <button id="btnMode" type="button" class="btn-ctl" data-text="modeBtn">☰ Mode</button>
         </div>
 
-        <div class="btn-group util-group">
-          <button id="btnIO" type="button" class="btn-sm" data-text="ioBtn">Save / Load</button>
-          <button id="btnAiMove" type="button" class="btn-sm" data-text="aiMoveBtn">▶ AI Move</button>
-          <button id="btnResign" type="button" class="btn-sm" data-text="resignBtn">Resign</button>
-        </div>
-
-        <div class="history-panel">
-          <div class="history-head">
-            <span data-text="battleLog">Battle Log</span>
-            <small id="plyCounter">0</small>
+        <div id="battleUtilControls" class="battle-controls">
+          <div class="btn-group util-group">
+            <button id="btnIO" type="button" class="btn-sm" data-text="ioBtn">Save / Load</button>
+            <button id="btnAiMove" type="button" class="btn-sm" data-text="aiMoveBtn">▶ AI Move</button>
+            <button id="btnResign" type="button" class="btn-sm" data-text="resignBtn">Resign</button>
           </div>
-          <ol id="moveLog" class="move-log"></ol>
+
+          <div class="history-panel">
+            <div class="history-head">
+              <span data-text="battleLog">Battle Log</span>
+              <small id="plyCounter">0</small>
+            </div>
+            <ol id="moveLog" class="move-log"></ol>
+          </div>
         </div>
       </aside>
     </main>

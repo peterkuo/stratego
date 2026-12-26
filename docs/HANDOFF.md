@@ -17,7 +17,7 @@
 - `pvp.js`：PeerJS WebRTC 4 碼開房、最多 8 人唯讀觀戰、Commit-Reveal 協議與斷線／逾時／認輸區分（僅於使用者開啟線上 P2P 時動態載入 PeerJS CDN，首屏與 `offline.html` 零外部依賴）。
 - `qr.js`：純 JS `@paulmillr/qr`（MIT），全域匯出 `QrEncode`（呼叫 `QrEncode(url, 'svg', { ecc: 'low', border: 2 })`）。
 - `app.js` / `index.html` / `style.css` / `locales.js`：對齊 `xiangqi` 暖米白＋深松綠介面、共用 CSS Design Tokens（`--bg`/`--surface`/`--ink`/`--accent`/`--line`/`--radius`/`--tap-min: 44px`）、`:focus-visible`、`prefers-reduced-motion`、Open Graph meta、18 語系（含新增 5 個 R053/錯誤提示鍵）、`localStorage`（前綴 `stratego:`，帶 `schemaVersion: 1` 與 `try/catch` 安全降級）、全域 `error`/`unhandledrejection` 逃生出口（`#errorBanner`）、`Esc`/`?`/`Ctrl/⌘+S` 快捷鍵。
-- 版本號：`v002`（`version.js`）；歷史封存：`history/v001.html`（自 commit `f75325968e2b21201bb312d5787907de87249c16` 封存）；快取：`sw.js` 採 `webapp:<scope>:manual` 與 `browser` 雙快取隔離。
+- 版本號：`v003`（`version.js`）；歷史封存：`history/v001.html`（自 commit `f75325968e2b21201bb312d5787907de87249c16` 封存）；快取：`sw.js` 採 `webapp:<scope>:manual` 與 `browser` 雙快取隔離。
 
 ## 單檔離線版產生與驗收、授權和素材來源
 - `node tools/offline.mjs` 產生 `offline.html`（自動排除 `site.js`、`download.js`、`versions.js`、`pvp.js`），通過 `tools/verify.mjs` 18/18 檢查。
@@ -59,3 +59,10 @@ node tools/preview.mjs 4197 --lan 192.168.1.25
 - **正式網址 / Pages**：[https://peterkuo.github.io/stratego/](https://peterkuo.github.io/stratego/)（`main` / `/` 已啟用）
 - **交付版本**：`v002`（程式提交 `0714ae8db3f635c18522a524e55339fc0536e306`，純交接紀錄不升版）
 - **公開目錄佇列**：已投遞進 `webapp-kit` `directory-queue`，待全批補推完成後合批同步至 `webApps`。
+
+## 審查修繕紀錄（v003, `2026-12-26`）
+- 依 `docs/REVIEW.md` 完成全部 5 項關鍵 Bug 與 Top 3 高槓桿升級：
+  1. **暗棋編解碼與分享連結修復**：`Engine.decodePosition` 不再把未知暗棋 `'?'` 靜默轉成 `'4'`，改保留 `rank: null` 與 `hasHiddenUnknowns: true`（新增 Gate 2e 單元測試）；匯入含 `?` 局面自動導向殘局編輯並提示補齊棋種；`#shareBtn` 僅於完全公開局面帶 `#pos=`，且 `#btnNativeShare` 改採 `$('shareUrlInput').value` 完整保留 `?room=` 與 `#pos=`。
+  2. **階段分離與單一視覺焦點**：將 `#setupPanel` 移入右欄並與對戰控制區依 `phase === 'setup'` 互斥切換（`1280×800` 首屏無捲動可見完整棋盤＋籌碼＋唯一實心主鍵 `#btnReadyBattle`）；移除 `#btnNewGame` 假主色 `.btn-accent`；將 `#evalLevelSelect` 收進 `#evalBox`；為 `#btnResign`、`#btnNewGame`（對局中）、`#btnClearSetup` 加上 2.5 秒兩段式防誤觸確認（R099）。
+  3. **狀態機同步與手機 44px／特殊棋辨識**：`startNewGame()` 重設 `localPlayerSide = RED` 與 `flipped = false`；`#egStart` 依先手翻轉棋盤並阻擋含 `?` 開戰；打譜模式 `#btnUndo`/`#btnForward` 同步 `studyStep`；補齊 P2P `audit_reveal` 的 `no_moves` 終局同步與暗子還原；阻擋 P2P 進行中單方 `#btnNewGame` 洗盤；補齊 18 語系 3 個新鍵值；將 `.btn-sm`/`.tray-chip`/`.study-chip`/`.move-btn` 統一拉齊至 `44px`，並於 `<=440px` 保留 `1/2/3` 特殊兵種標籤與底邊識別線。
+- **驗證結果**：重編 `offline.html` 後，全套單元與規格驗證 `31/31 PASS`、`stability-lint stratego` `0 error(s), 0 warn(s)`、`stability-smoke stratego` `5/5 gates PASS`。

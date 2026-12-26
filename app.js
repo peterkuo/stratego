@@ -106,6 +106,36 @@
     return t('assistOff');
   }
 
+  // ---- Two-Step Confirmation Helper (R099: no modal interruption, prevents accidental loss) ----
+  const confirmTimers = new Map();
+  function resetConfirm(btn) {
+    if (!btn) return;
+    const timer = confirmTimers.get(btn);
+    if (timer) clearTimeout(timer);
+    confirmTimers.delete(btn);
+    btn.classList.remove('btn-confirm');
+    delete btn.dataset.confirmArmed;
+    const key = btn.getAttribute('data-text');
+    if (key) btn.textContent = t(key);
+  }
+  function resetAllConfirms() {
+    for (const btn of Array.from(confirmTimers.keys())) resetConfirm(btn);
+  }
+  function armOrConfirm(btn, onConfirm) {
+    if (!btn) { onConfirm(); return; }
+    if (btn.dataset.confirmArmed === '1') {
+      resetConfirm(btn);
+      onConfirm();
+      return;
+    }
+    btn.dataset.confirmArmed = '1';
+    btn.classList.add('btn-confirm');
+    btn.textContent = t('confirmAgain');
+    const prev = confirmTimers.get(btn);
+    if (prev) clearTimeout(prev);
+    confirmTimers.set(btn, setTimeout(() => resetConfirm(btn), 2500));
+  }
+
   // ---- Top-layer Near-Trigger Toast (~1.8s smooth fade, zero layout shift) ----
   let toastTimer = null;
   let toastFadeTimer = null;
@@ -376,12 +406,17 @@
     const o = opts || {};
     stopAI();
     stopStudyAuto();
+    resetAllConfirms();
     viewPly = null;
     selectedSq = null;
     lastCombatMsg = '';
     lastEval = null;
     curtainPendingSide = null;
     if (!o.keepStudyReturn) savedStudyContext = null;
+    if (mode !== 'pvp') {
+      localPlayerSide = Engine.RED;
+      flipped = false;
+    }
 
     state = Engine.createEmptyState(variant);
     if (mode === 'pvp') {
@@ -696,6 +731,9 @@
         pEl.className = 'piece ' + (p.side === Engine.RED ? 'red' : 'blue');
         if (!p.rank) pEl.classList.add('hidden-rank');
         if (p.revealed) pEl.classList.add('revealed-mark');
+        if (p.rank === '1') pEl.classList.add('special-spy');
+        else if (p.rank === '2') pEl.classList.add('special-scout');
+        else if (p.rank === '3') pEl.classList.add('special-miner');
 
         const rSpan = document.createElement('span');
         rSpan.className = 'piece-rank';
@@ -704,7 +742,7 @@
 
         if (p.rank) {
           const sub = document.createElement('span');
-          sub.className = 'piece-sub';
+          sub.className = 'piece-sub' + ((p.rank === '1' || p.rank === '2' || p.rank === '3') ? ' piece-sub-special' : '');
           sub.textContent = rankLabel(p.rank);
           pEl.appendChild(sub);
         }
@@ -719,6 +757,10 @@
     const panel = $('setupPanel');
     const show = state.phase === 'setup' && mode !== 'endgame' && !(mode === 'pvp' && pvpRole === 'spectator');
     panel.hidden = !show;
+    const bc = $('battleControls');
+    const buc = $('battleUtilControls');
+    if (bc) bc.hidden = show;
+    if (buc) buc.hidden = show;
     if (!show) return;
 
     const rem = getRemainingSetupCounts(setupActiveSide);
@@ -746,14 +788,19 @@
 
   function renderButtons() {
     const isPvp = mode === 'pvp';
+    const isStudy = mode === 'study';
     const live = viewPly === null;
     const curPly = live ? state.history.length : viewPly;
-    $('btnUndo').disabled = isPvp || state.phase === 'setup' || curPly === 0;
-    $('btnForward').disabled = isPvp || state.phase === 'setup' || (live && state.redoStack.length === 0) || (!live && curPly >= state.history.length);
+    $('btnUndo').disabled = isStudy
+      ? (!studyCurrent || studyStep <= 0)
+      : (isPvp || state.phase === 'setup' || curPly === 0);
+    $('btnForward').disabled = isStudy
+      ? (!studyCurrent || studyStep >= studyCurrent.moves.length)
+      : (isPvp || state.phase === 'setup' || (live && state.redoStack.length === 0) || (!live && curPly >= state.history.length));
     $('btnEval').disabled = !isEvalAllowed();
     $('btnEval').setAttribute('aria-pressed', String(evalOn));
     $('btnAiMove').disabled = state.phase !== 'playing' || isPvp || mode === 'endgame';
-    $('btnResign').disabled = state.phase !== 'playing' || mode === 'study' || mode === 'endgame' || (isPvp && pvpRole === 'spectator');
+    $('btnResign').disabled = state.phase !== 'playing' || isStudy || mode === 'endgame' || (isPvp && pvpRole === 'spectator');
   }
 
   function renderMoveLog() {
@@ -1192,8 +1239,25 @@
     } else if (msg.type === 'audit_reveal') {
       const ok = proto.verifyPeerEndgameAudit(msg.payload);
       pvpBannerMsg = ok ? t('pvpAuditOk') : t('pvpCheat');
+      if (ok && msg.payload && Array.isArray(msg.payload.setup)) {
+        const peerSide = Engine.otherSide(pvpMySide);
+        const rankByOrigin = new Map(msg.payload.setup.map(item => [item.sq, item.rank]));
+        for (let sq = 0; sq < Engine.BOARD_SIZE; sq++) {
+          const p = state.board[sq];
+          if (p && p.side === peerSide && rankByOrigin.has(p.originSq)) {
+            p.rank = rankByOrigin.get(p.originSq);
+            p.revealed = true;
+          }
+        }
+      }
+      if (state.phase === 'playing') {
+        state.phase = 'over';
+        state.winner = pvpMySide;
+        state.winReason = ok ? 'no_moves' : 'cheat';
+        if (pvpRole === 'host' && pvpCtrl) pvpCtrl.broadcastSpectators(state);
+      }
       showToast(pvpBannerMsg);
-      renderStatus();
+      renderAll();
     } else if (msg.type === 'assist_req') {
       const reqMode = msg.payload.assistMode;
       $('assistConsentMsg').textContent = t('assistConsentPrompt', { mode: assistLabel(reqMode) });
@@ -1264,8 +1328,15 @@
         const decoded = decodeURIComponent(posMatch[1]);
         state = Engine.decodePosition(decoded);
         variant = state.variant;
-        mode = 'ai';
-        renderAll();
+        if (state.hasHiddenUnknowns) {
+          mode = 'endgame';
+          state.phase = 'setup';
+          renderAll();
+          showToast(t('importHiddenPrompt'));
+        } else {
+          mode = 'ai';
+          renderAll();
+        }
         return true;
       } catch {}
     }
@@ -1324,6 +1395,14 @@
     });
 
     $('btnUndo').addEventListener('click', () => {
+      if (mode === 'study') {
+        if (!studyCurrent || studyStep <= 0) return;
+        stopStudyAuto();
+        Engine.undoMove(state);
+        studyStep--;
+        renderAll();
+        return;
+      }
       if (mode === 'pvp' || state.phase === 'setup') return;
       stopAI();
       const cur = viewPly === null ? state.history.length : viewPly;
@@ -1343,6 +1422,11 @@
     });
 
     $('btnForward').addEventListener('click', () => {
+      if (mode === 'study') {
+        stopStudyAuto();
+        studyStepForward();
+        return;
+      }
       if (mode === 'pvp' || state.phase === 'setup') return;
       stopAI();
       if (viewPly !== null) {
@@ -1360,9 +1444,20 @@
       renderBoard();
     });
 
-    $('btnNewGame').addEventListener('click', () => {
-      if (mode === 'study') loadStudy(studyCurrent || Classics.CLASSICS[0]);
-      else startNewGame();
+    $('btnNewGame').addEventListener('click', e => {
+      if (mode === 'pvp' && pvpCtrl && pvpCtrl.isConnected() && state.phase === 'playing') {
+        showToast(t('pvpNewGameBlocked'), e.currentTarget);
+        return;
+      }
+      const doRestart = () => {
+        if (mode === 'study') loadStudy(studyCurrent || Classics.CLASSICS[0]);
+        else startNewGame();
+      };
+      if (state.phase === 'playing' && state.history.length > 0) {
+        armOrConfirm(e.currentTarget, doRestart);
+      } else {
+        doRestart();
+      }
     });
 
     $('btnMode').addEventListener('click', () => {
@@ -1383,20 +1478,23 @@
       if (m) executeMove(m.from, m.to);
     });
 
-    $('btnResign').addEventListener('click', () => {
+    $('btnResign').addEventListener('click', e => {
       if (state.phase !== 'playing') return;
-      const loser = mode === 'pvp' ? pvpMySide : (mode === 'ai' ? localPlayerSide : state.turn);
-      state.phase = 'over';
-      state.winner = Engine.otherSide(loser);
-      state.winReason = 'resign';
-      if (mode === 'pvp' && pvpCtrl) {
-        pvpCtrl.send('resign', {});
-        const env = pvpCtrl.getProto() && pvpCtrl.getProto().buildEndgameAuditReveal();
-        if (env) pvpCtrl.sendRawEnvelope(env);
-        if (pvpRole === 'host') pvpCtrl.broadcastSpectators(state);
-      }
-      saveLocalState();
-      renderAll();
+      armOrConfirm(e.currentTarget, () => {
+        if (state.phase !== 'playing') return;
+        const loser = mode === 'pvp' ? pvpMySide : (mode === 'ai' ? localPlayerSide : state.turn);
+        state.phase = 'over';
+        state.winner = Engine.otherSide(loser);
+        state.winReason = 'resign';
+        if (mode === 'pvp' && pvpCtrl) {
+          pvpCtrl.send('resign', {});
+          const env = pvpCtrl.getProto() && pvpCtrl.getProto().buildEndgameAuditReveal();
+          if (env) pvpCtrl.sendRawEnvelope(env);
+          if (pvpRole === 'host') pvpCtrl.broadcastSpectators(state);
+        }
+        saveLocalState();
+        renderAll();
+      });
     });
 
     // Setup controls
@@ -1413,23 +1511,29 @@
       renderAll();
     });
 
-    $('btnClearSetup').addEventListener('click', () => {
-      for (let sq = 0; sq < Engine.BOARD_SIZE; sq++) {
-        if (state.board[sq] && state.board[sq].side === setupActiveSide) state.board[sq] = null;
-      }
-      selectedSq = null;
-      autoPickNextRank(setupActiveSide);
-      renderAll();
+    $('btnClearSetup').addEventListener('click', e => {
+      const hasAny = state.board.some(p => p && p.side === setupActiveSide);
+      if (!hasAny) return;
+      armOrConfirm(e.currentTarget, () => {
+        for (let sq = 0; sq < Engine.BOARD_SIZE; sq++) {
+          if (state.board[sq] && state.board[sq].side === setupActiveSide) state.board[sq] = null;
+        }
+        selectedSq = null;
+        autoPickNextRank(setupActiveSide);
+        renderAll();
+      });
     });
 
-    $('btnReadyBattle').addEventListener('click', () => {
+    $('btnReadyBattle').addEventListener('click', e => {
       if (totalRemainingSetup(setupActiveSide) > 0) return;
+      resetAllConfirms();
       if (mode === 'local' && setupActiveSide === Engine.RED) {
         setupActiveSide = Engine.BLUE;
         flipped = true;
         Engine.applySetupToState(state, Engine.BLUE, Engine.templateToSetup(Engine.BLUE, variant, 0, false));
         curtainPendingSide = null;
         renderAll();
+        showToast(t('setupBlue'), e.currentTarget);
         return;
       }
       if (mode === 'local' && setupActiveSide === Engine.BLUE) {
@@ -1597,10 +1701,15 @@
       state.board = new Array(Engine.BOARD_SIZE).fill(null);
       renderAll();
     });
-    $('egStart').addEventListener('click', () => {
+    $('egStart').addEventListener('click', e => {
+      if (state.board.some(p => p && !p.rank)) {
+        showToast(t('importHiddenPrompt'), e.currentTarget);
+        return;
+      }
       const first = $('egTurn').value === Engine.BLUE ? Engine.BLUE : Engine.RED;
       mode = 'ai';
       localPlayerSide = first;
+      flipped = first === Engine.BLUE;
       Engine.startMatch(state, first);
       saveLocalState();
       renderAll();
@@ -1647,23 +1756,32 @@
           mode = 'ai';
         }
         $('ioDialog').close();
-        saveLocalState();
-        renderAll();
-        showToast(t('imported'), $('btnIO'));
+        if (restored.hasHiddenUnknowns) {
+          mode = 'endgame';
+          state.phase = 'setup';
+          renderAll();
+          showToast(t('importHiddenPrompt'), $('btnIO'));
+        } else {
+          saveLocalState();
+          renderAll();
+          showToast(t('imported'), $('btnIO'));
+        }
       } catch {
         showToast(t('importFailed'), e.currentTarget);
       }
     });
 
-    // Independent Share Dialog (R053: native share / clean URL fallback + QR + record)
+    // Independent Share Dialog (R053: native share preserves room/pos URL + QR + record)
     $('shareBtn').addEventListener('click', () => {
       const base = getCleanBaseUrl();
       let shareUrl;
       if (mode === 'pvp' && pvpRoomCode) {
         shareUrl = base + '?room=' + pvpRoomCode;
-      } else {
-        const code = Engine.encodePosition(state, { viewer: getViewerSide() });
+      } else if (mode === 'endgame' || (mode === 'study' && studyOmniscient) || state.phase === 'over') {
+        const code = Engine.encodePosition(state, { viewer: 'omniscient' });
         shareUrl = base + '#pos=' + encodeURIComponent(code);
+      } else {
+        shareUrl = base;
       }
       $('shareUrlInput').value = shareUrl;
       renderQR($('shareQrBox'), shareUrl);
@@ -1671,18 +1789,18 @@
     });
     $('btnNativeShare').addEventListener('click', e => {
       const anchor = e.currentTarget;
-      const cleanUrl = getCleanBaseUrl();
+      const shareUrl = ($('shareUrlInput') && $('shareUrlInput').value) || getCleanBaseUrl();
       if (navigator.share) {
         navigator.share({
           title: t('appTitle'),
           text: t('shareText'),
-          url: cleanUrl
+          url: shareUrl
         }).catch(err => {
           if (err && err.name === 'AbortError') return;
-          copyText(cleanUrl, anchor);
+          copyText(shareUrl, anchor);
         });
       } else {
-        copyText(cleanUrl, anchor);
+        copyText(shareUrl, anchor);
       }
     });
     $('btnShareCopyUrl').addEventListener('click', e => copyText($('shareUrlInput').value, e.currentTarget));

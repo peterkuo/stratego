@@ -84,3 +84,14 @@ test('Gate 2d: Export/Import text record & Classics library 100% legal', () => {
     assert.equal(restored.history.length, st.history.length);
   }
 });
+
+test('Gate 2e: decodePosition preserves unknown hidden ranks (?) without mutating to rank 4', () => {
+  const code = 'STG1|quick|R|0:B?,1:B?,25:B5r,75:R8r,99:RF';
+  const st = Engine.decodePosition(code);
+  assert.equal(st.hasHiddenUnknowns, true);
+  assert.equal(st.board[0].rank, null);
+  assert.equal(st.board[1].rank, null);
+  assert.equal(st.board[25].rank, '5');
+  assert.equal(st.board[99].rank, 'F');
+  assert.equal(Engine.encodePosition(st, { viewer: 'omniscient' }), code);
+});

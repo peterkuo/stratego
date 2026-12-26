@@ -168,7 +168,10 @@ const messages = {
     "shareText": "Stratego — anti-cheat tactical board game with Bayesian AI & offline support.",
     "errNotice": "Something went wrong. Your saved data is safe.",
     "errReset": "Reset Settings",
-    "errReload": "Reload"
+    "errReload": "Reload",
+    "confirmAgain": "Tap again?",
+    "importHiddenPrompt": "Hidden pieces (?) found — fill unknown ranks in Endgame Setup first.",
+    "pvpNewGameBlocked": "Resign or leave the room before starting a new game."
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -337,7 +340,10 @@ const messages = {
     "shareText": "陸軍棋 Stratego — 防作弊 P2P、貝氏 AI 與離線可玩的經典戰術棋類。",
     "errNotice": "發生未預期錯誤，已儲存的資料不受影響。",
     "errReset": "重設設定",
-    "errReload": "重新載入"
+    "errReload": "重新載入",
+    "confirmAgain": "再點一次確認",
+    "importHiddenPrompt": "此局面含未揭露暗棋（?），請先於殘局編輯補齊棋種再開戰。",
+    "pvpNewGameBlocked": "線上對局進行中，請先認輸或離開房間再開新局。"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -506,7 +512,10 @@ const messages = {
     "shareText": "陆军棋 Stratego — 防作弊 P2P、贝叶斯 AI 与离线可玩的经典战术棋类。",
     "errNotice": "发生未预期错误，已保存的数据不受影响。",
     "errReset": "重设设置",
-    "errReload": "重新加载"
+    "errReload": "重新加载",
+    "confirmAgain": "再点一次确认",
+    "importHiddenPrompt": "此局面含未揭露暗棋（?），请先在残局编辑补齐棋种再开战。",
+    "pvpNewGameBlocked": "在线对局进行中，请先认输或离开房间再开新局。"
   },
   "ja": {
     "name": "日本語",
@@ -675,7 +684,10 @@ const messages = {
     "shareText": "ストラテゴ — 不正防止 P2P・ベイズ AI・オフライン対応の戦術ボードゲーム。",
     "errNotice": "予期しないエラーが発生しました。保存データは安全です。",
     "errReset": "設定をリセット",
-    "errReload": "再読み込み"
+    "errReload": "再読み込み",
+    "confirmAgain": "もう一度押して確定",
+    "importHiddenPrompt": "非公開の駒（?）があります。終盤編集で駒種を設定してから開始してください。",
+    "pvpNewGameBlocked": "対局中です。投了するか部屋を退出してから新規対局を始めてください。"
   },
   "ko": {
     "name": "한국어",
@@ -844,7 +856,10 @@ const messages = {
     "shareText": "스트라테고 — 부정 방지 P2P, 베이지안 AI, 오프라인 지원 전술 보드게임.",
     "errNotice": "예기치 않은 오류가 발생했습니다. 저장된 데이터는 안전합니다.",
     "errReset": "설정 초기화",
-    "errReload": "새로 고침"
+    "errReload": "새로 고침",
+    "confirmAgain": "한 번 더 눌러 확인",
+    "importHiddenPrompt": "미공개 말(?)이 있습니다. 종반 편집에서 말 종류를 채운 뒤 시작하세요.",
+    "pvpNewGameBlocked": "온라인 대국 중입니다. 기권하거나 방을 나간 뒤 새 게임을 시작하세요."
   },
   "es": {
     "name": "Español",
@@ -1013,7 +1028,10 @@ const messages = {
     "shareText": "Stratego — juego táctico antitrampas con IA bayesiana y modo sin conexión.",
     "errNotice": "Algo salió mal. Tus datos guardados están a salvo.",
     "errReset": "Restablecer",
-    "errReload": "Recargar"
+    "errReload": "Recargar",
+    "confirmAgain": "Tocar de nuevo?",
+    "importHiddenPrompt": "Hay piezas ocultas (?). Completa sus rangos en Configurar final antes de empezar.",
+    "pvpNewGameBlocked": "Ríndete o sal de la sala antes de iniciar una nueva partida."
   },
   "pt": {
     "name": "Português",
@@ -1182,7 +1200,10 @@ const messages = {
     "shareText": "Stratego — jogo tático antitrapaça com IA bayesiana e modo offline.",
     "errNotice": "Algo deu errado. Seus dados salvos estão seguros.",
     "errReset": "Redefinir",
-    "errReload": "Recarregar"
+    "errReload": "Recarregar",
+    "confirmAgain": "Tocar novamente?",
+    "importHiddenPrompt": "Há peças ocultas (?). Preencha os ranks na edição de final antes de começar.",
+    "pvpNewGameBlocked": "Desista ou saia da sala antes de iniciar um novo jogo."
   },
   "fr": {
     "name": "Français",
@@ -1351,7 +1372,10 @@ const messages = {
     "shareText": "Stratego — jeu tactique anti-triche avec IA bayésienne et mode hors ligne.",
     "errNotice": "Une erreur est survenue. Vos données sont en sécurité.",
     "errReset": "Réinitialiser",
-    "errReload": "Recharger"
+    "errReload": "Recharger",
+    "confirmAgain": "Appuyer encore ?",
+    "importHiddenPrompt": "Pièces cachées (?) détectées — complétez leurs rangs dans Fin de partie.",
+    "pvpNewGameBlocked": "Abandonnez ou quittez la salle avant de lancer une nouvelle partie."
   },
   "de": {
     "name": "Deutsch",
@@ -1520,7 +1544,10 @@ const messages = {
     "shareText": "Stratego — betrugssicheres Taktikspiel mit Bayes-KI und Offline-Modus.",
     "errNotice": "Etwas ist schiefgelaufen. Deine gespeicherten Daten sind sicher.",
     "errReset": "Zurücksetzen",
-    "errReload": "Neu laden"
+    "errReload": "Neu laden",
+    "confirmAgain": "Erneut tippen?",
+    "importHiddenPrompt": "Verdeckte Figuren (?) gefunden — bitte im Endspiel-Editor ergänzen.",
+    "pvpNewGameBlocked": "Bitte zuerst aufgeben oder den Raum verlassen."
   },
   "it": {
     "name": "Italiano",
@@ -1689,7 +1716,10 @@ const messages = {
     "shareText": "Stratego — gioco tattico anti-trucco con IA bayesiana e modalità offline.",
     "errNotice": "Si è verificato un errore. I tuoi dati salvati sono al sicuro.",
     "errReset": "Reimposta",
-    "errReload": "Ricarica"
+    "errReload": "Ricarica",
+    "confirmAgain": "Tocca ancora?",
+    "importHiddenPrompt": "Pezzi nascosti (?) rilevati — completa i gradi nell’editor finali prima di iniziare.",
+    "pvpNewGameBlocked": "Arrenditi o esci dalla stanza prima di iniziare una nuova partita."
   },
   "ru": {
     "name": "Русский",
@@ -1858,7 +1888,10 @@ const messages = {
     "shareText": "Стратего — тактическая игра с защитой от читов, байесовским ИИ и офлайн-режимом.",
     "errNotice": "Произошла ошибка. Сохранённые данные в безопасности.",
     "errReset": "Сбросить",
-    "errReload": "Обновить"
+    "errReload": "Обновить",
+    "confirmAgain": "Нажать ещё раз?",
+    "importHiddenPrompt": "Найдены скрытые фигуры (?) — укажите их ранги в редакторе эндшпиля.",
+    "pvpNewGameBlocked": "Сдайтесь или выйдите из комнаты перед началом новой партии."
   },
   "tr": {
     "name": "Türkçe",
@@ -2027,7 +2060,10 @@ const messages = {
     "shareText": "Stratego — hile korumalı, Bayes yapay zekalı ve çevrimdışı taktik tahta oyunu.",
     "errNotice": "Beklenmeyen bir hata oluştu. Kayıtlı verileriniz güvende.",
     "errReset": "Ayarları sıfırla",
-    "errReload": "Yenile"
+    "errReload": "Yenile",
+    "confirmAgain": "Tekrar dokun?",
+    "importHiddenPrompt": "Gizli taşlar (?) var — başlamadan önce oyun sonu düzenleyicide doldurun.",
+    "pvpNewGameBlocked": "Yeni oyun başlatmadan önce teslim olun veya odadan çıkın."
   },
   "ar": {
     "name": "العربية",
@@ -2196,7 +2232,10 @@ const messages = {
     "shareText": "ستراتيجو — لعبة تكتيكية مضادة للغش مع ذكاء بايزي ودعم العمل دون اتصال.",
     "errNotice": "حدث خطأ غير متوقع. بياناتك المحفوظة آمنة.",
     "errReset": "إعادة الضبط",
-    "errReload": "إعادة التحميل"
+    "errReload": "إعادة التحميل",
+    "confirmAgain": "اضغط مجدداً للتأكيد",
+    "importHiddenPrompt": "توجد قطع مخفية (?) — أكمل رتبها في إعداد النهاية قبل البدء.",
+    "pvpNewGameBlocked": "استسلم أو غادر الغرفة قبل بدء لعبة جديدة."
   },
   "hi": {
     "name": "हिन्दी",
@@ -2365,7 +2404,10 @@ const messages = {
     "shareText": "स्ट्रैटेगो — एंटी-चीट P2P, बेयसियन AI और ऑफ़लाइन समर्थन वाला रणनीतिक बोर्ड गेम।",
     "errNotice": "कुछ गलत हो गया। आपका सहेजा गया डेटा सुरक्षित है।",
     "errReset": "सेटिंग रीसेट करें",
-    "errReload": "पुनः लोड करें"
+    "errReload": "पुनः लोड करें",
+    "confirmAgain": "पुष्टि के लिए फिर दबाएँ",
+    "importHiddenPrompt": "छिपे हुए मोहरे (?) मिले — शुरू करने से पहले एंडगेम संपादक में रैंक भरें।",
+    "pvpNewGameBlocked": "नया खेल शुरू करने से पहले हार मानें या कमरा छोड़ें।"
   },
   "bn": {
     "name": "বাংলা",
@@ -2534,7 +2576,10 @@ const messages = {
     "shareText": "স্ট্র্যাটেগো — অ্যান্টি-চিট P2P, বেইজিয়ান AI এবং অফলাইন সমর্থিত কৌশলগত বোর্ড গেম।",
     "errNotice": "একটি অপ্রত্যাশিত ত্রুটি হয়েছে। আপনার সংরক্ষিত ডেটা নিরাপদ।",
     "errReset": "সেটিংস রিসেট",
-    "errReload": "পুনরায় লোড"
+    "errReload": "পুনরায় লোড",
+    "confirmAgain": "নিশ্চিত করতে আবার চাপুন",
+    "importHiddenPrompt": "লুকানো ঘুঁটি (?) পাওয়া গেছে — শুরু করার আগে এন্ডগেম এডিটরে র‍্যাঙ্ক পূরণ করুন।",
+    "pvpNewGameBlocked": "নতুন খেলা শুরু করার আগে হার মানুন বা রুম ত্যাগ করুন।"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -2703,7 +2748,10 @@ const messages = {
     "shareText": "Stratego — gim papan taktis anti-curang dengan AI Bayesian dan mode luring.",
     "errNotice": "Terjadi kesalahan. Data tersimpan Anda aman.",
     "errReset": "Atur ulang",
-    "errReload": "Muat ulang"
+    "errReload": "Muat ulang",
+    "confirmAgain": "Ketuk lagi?",
+    "importHiddenPrompt": "Ada bidak tersembunyi (?) — lengkapi pangkatnya di Edit Akhir sebelum mulai.",
+    "pvpNewGameBlocked": "Menyerah atau keluar dari ruang sebelum memulai permainan baru."
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -2872,7 +2920,10 @@ const messages = {
     "shareText": "Stratego — cờ chiến thuật chống gian lận với AI Bayes và chơi ngoại tuyến.",
     "errNotice": "Đã xảy ra lỗi. Dữ liệu đã lưu của bạn vẫn an toàn.",
     "errReset": "Đặt lại",
-    "errReload": "Tải lại"
+    "errReload": "Tải lại",
+    "confirmAgain": "Chạm lại để xác nhận",
+    "importHiddenPrompt": "Có quân ẩn (?) — hãy điền cấp bậc trong Xếp cờ tàn trước khi bắt đầu.",
+    "pvpNewGameBlocked": "Hãy đầu hàng hoặc rời phòng trước khi bắt đầu ván mới."
   },
   "th": {
     "name": "ไทย",
@@ -3041,7 +3092,10 @@ const messages = {
     "shareText": "Stratego — เกมกระดานกลยุทธ์กันโกงพร้อม AI เบย์เซียนและเล่นออฟไลน์ได้",
     "errNotice": "เกิดข้อผิดพลาด ข้อมูลที่บันทึกไว้ยังปลอดภัย",
     "errReset": "รีเซ็ตการตั้งค่า",
-    "errReload": "โหลดใหม่"
+    "errReload": "โหลดใหม่",
+    "confirmAgain": "แตะอีกครั้งเพื่อยืนยัน",
+    "importHiddenPrompt": "พบหมากที่ซ่อนอยู่ (?) — กรุณากำหนดยศในโหมดจัดกระดานก่อนเริ่มเล่น",
+    "pvpNewGameBlocked": "กรุณายอมแพ้หรือออกจากห้องก่อนเริ่มเกมใหม่"
   }
 };
 
