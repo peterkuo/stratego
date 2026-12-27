@@ -2,6 +2,14 @@
 
 const messages = {
   "en": {
+    "bgThemeLabel": "Page background",
+    "bgWarm": "Warm ivory",
+    "bgParchment": "Parchment",
+    "bgSage": "Sage green",
+    "bgSlate": "Mist blue",
+    "bgWalnut": "Study dark wood",
+    "bgCharcoal": "Midnight charcoal",
+    "bgCustom": "Custom color",
     "name": "English",
     "pastTitle": "Version history",
     "pastCurrent": "Current version",
@@ -174,6 +182,14 @@ const messages = {
     "pvpNewGameBlocked": "Resign or leave the room before starting a new game."
   },
   "zh-TW": {
+    "bgThemeLabel": "護眼背景配色",
+    "bgWarm": "暖米白",
+    "bgParchment": "護眼羊皮紙",
+    "bgSage": "護眼豆沙綠",
+    "bgSlate": "霧藍冷灰",
+    "bgWalnut": "書房深茶木",
+    "bgCharcoal": "深夜炭墨",
+    "bgCustom": "自訂顏色",
     "name": "繁體中文",
     "pastTitle": "歷史版本",
     "pastCurrent": "目前版本",
@@ -346,6 +362,14 @@ const messages = {
     "pvpNewGameBlocked": "線上對局進行中，請先認輸或離開房間再開新局。"
   },
   "zh-CN": {
+    "bgThemeLabel": "护眼背景配色",
+    "bgWarm": "暖米白",
+    "bgParchment": "护眼羊皮纸",
+    "bgSage": "护眼豆沙绿",
+    "bgSlate": "雾蓝冷灰",
+    "bgWalnut": "书房深茶木",
+    "bgCharcoal": "深夜炭墨",
+    "bgCustom": "自定义颜色",
     "name": "简体中文",
     "pastTitle": "历史版本",
     "pastCurrent": "当前版本",
@@ -518,6 +542,14 @@ const messages = {
     "pvpNewGameBlocked": "在线对局进行中，请先认输或离开房间再开新局。"
   },
   "ja": {
+    "bgThemeLabel": "背景テーマ",
+    "bgWarm": "ウォームアイボリー",
+    "bgParchment": "パーチメント",
+    "bgSage": "セージグリーン",
+    "bgSlate": "ミストブルー",
+    "bgWalnut": "書斎ダークウッド",
+    "bgCharcoal": "ミッドナイト墨",
+    "bgCustom": "カスタム色",
     "name": "日本語",
     "pastTitle": "バージョン履歴",
     "pastCurrent": "現在のバージョン",
@@ -690,6 +722,14 @@ const messages = {
     "pvpNewGameBlocked": "対局中です。投了するか部屋を退出してから新規対局を始めてください。"
   },
   "ko": {
+    "bgThemeLabel": "배경 색상",
+    "bgWarm": "따뜻한 아이보리",
+    "bgParchment": "양피지",
+    "bgSage": "세이지 그린",
+    "bgSlate": "미스트 블루",
+    "bgWalnut": "다크 우드",
+    "bgCharcoal": "미드나잇 차콜",
+    "bgCustom": "사용자 지정 색",
     "name": "한국어",
     "pastTitle": "버전 기록",
     "pastCurrent": "현재 버전",
@@ -862,6 +902,14 @@ const messages = {
     "pvpNewGameBlocked": "온라인 대국 중입니다. 기권하거나 방을 나간 뒤 새 게임을 시작하세요."
   },
   "es": {
+    "bgThemeLabel": "Fondo de página",
+    "bgWarm": "Marfil cálido",
+    "bgParchment": "Pergamino",
+    "bgSage": "Verde salvia",
+    "bgSlate": "Azul bruma",
+    "bgWalnut": "Madera oscura",
+    "bgCharcoal": "Carbón nocturno",
+    "bgCustom": "Color personalizado",
     "name": "Español",
     "pastTitle": "Historial de versiones",
     "pastCurrent": "Versión actual",
@@ -1034,6 +1082,14 @@ const messages = {
     "pvpNewGameBlocked": "Ríndete o sal de la sala antes de iniciar una nueva partida."
   },
   "pt": {
+    "bgThemeLabel": "Fundo da página",
+    "bgWarm": "Marfim quente",
+    "bgParchment": "Pergaminho",
+    "bgSage": "Verde sálvia",
+    "bgSlate": "Azul névoa",
+    "bgWalnut": "Madeira escura",
+    "bgCharcoal": "Carvão noturno",
+    "bgCustom": "Cor personalizada",
     "name": "Português",
     "pastTitle": "Histórico de versões",
     "pastCurrent": "Versão atual",
@@ -1206,6 +1262,14 @@ const messages = {
     "pvpNewGameBlocked": "Desista ou saia da sala antes de iniciar um novo jogo."
   },
   "fr": {
+    "bgThemeLabel": "Fond de page",
+    "bgWarm": "Ivoire chaud",
+    "bgParchment": "Parchemin",
+    "bgSage": "Vert sauge",
+    "bgSlate": "Bleu brume",
+    "bgWalnut": "Bois sombre",
+    "bgCharcoal": "Charbon nocturne",
+    "bgCustom": "Couleur personnalisée",
     "name": "Français",
     "pastTitle": "Historique des versions",
     "pastCurrent": "Version actuelle",
@@ -1378,6 +1442,14 @@ const messages = {
     "pvpNewGameBlocked": "Abandonnez ou quittez la salle avant de lancer une nouvelle partie."
   },
   "de": {
+    "bgThemeLabel": "Seitenhintergrund",
+    "bgWarm": "Warmes Elfenbein",
+    "bgParchment": "Pergament",
+    "bgSage": "Salbeigrün",
+    "bgSlate": "Nebelblau",
+    "bgWalnut": "Dunkles Holz",
+    "bgCharcoal": "Mitternachtskohle",
+    "bgCustom": "Eigene Farbe",
     "name": "Deutsch",
     "pastTitle": "Versionsverlauf",
     "pastCurrent": "Aktuelle Version",
@@ -1550,6 +1622,14 @@ const messages = {
     "pvpNewGameBlocked": "Bitte zuerst aufgeben oder den Raum verlassen."
   },
   "it": {
+    "bgThemeLabel": "Sfondo pagina",
+    "bgWarm": "Avorio caldo",
+    "bgParchment": "Pergamena",
+    "bgSage": "Verde salvia",
+    "bgSlate": "Blu nebbia",
+    "bgWalnut": "Legno scuro",
+    "bgCharcoal": "Carbone notturno",
+    "bgCustom": "Colore personalizzato",
     "name": "Italiano",
     "pastTitle": "Cronologia versioni",
     "pastCurrent": "Versione attuale",
@@ -1722,6 +1802,14 @@ const messages = {
     "pvpNewGameBlocked": "Arrenditi o esci dalla stanza prima di iniziare una nuova partita."
   },
   "ru": {
+    "bgThemeLabel": "Фон страницы",
+    "bgWarm": "Тёплый кремовый",
+    "bgParchment": "Пергамент",
+    "bgSage": "Шалфейный",
+    "bgSlate": "Дымчато-синий",
+    "bgWalnut": "Тёмное дерево",
+    "bgCharcoal": "Ночной уголь",
+    "bgCustom": "Свой цвет",
     "name": "Русский",
     "pastTitle": "История версий",
     "pastCurrent": "Текущая версия",
@@ -1894,6 +1982,14 @@ const messages = {
     "pvpNewGameBlocked": "Сдайтесь или выйдите из комнаты перед началом новой партии."
   },
   "tr": {
+    "bgThemeLabel": "Sayfa arka planı",
+    "bgWarm": "Sıcak fildişi",
+    "bgParchment": "Parşömen",
+    "bgSage": "Adaçayı yeşili",
+    "bgSlate": "Sis mavisi",
+    "bgWalnut": "Koyu ahşap",
+    "bgCharcoal": "Gece kömürü",
+    "bgCustom": "Özel renk",
     "name": "Türkçe",
     "pastTitle": "Sürüm geçmişi",
     "pastCurrent": "Geçerli sürüm",
@@ -2066,6 +2162,14 @@ const messages = {
     "pvpNewGameBlocked": "Yeni oyun başlatmadan önce teslim olun veya odadan çıkın."
   },
   "ar": {
+    "bgThemeLabel": "خلفية الصفحة",
+    "bgWarm": "عاجي دافئ",
+    "bgParchment": "رق قديم",
+    "bgSage": "أخضر مريمي",
+    "bgSlate": "أزرق ضبابي",
+    "bgWalnut": "خشب داكن",
+    "bgCharcoal": "فحمي ليلي",
+    "bgCustom": "لون مخصص",
     "name": "العربية",
     "pastTitle": "سجل الإصدارات",
     "pastCurrent": "الإصدار الحالي",
@@ -2238,6 +2342,14 @@ const messages = {
     "pvpNewGameBlocked": "استسلم أو غادر الغرفة قبل بدء لعبة جديدة."
   },
   "hi": {
+    "bgThemeLabel": "पृष्ठ पृष्ठभूमि",
+    "bgWarm": "हल्का आइवरी",
+    "bgParchment": "पार्चमेंट",
+    "bgSage": "सेज हरा",
+    "bgSlate": "धुंधला नीला",
+    "bgWalnut": "गहरी लकड़ी",
+    "bgCharcoal": "रात्रि चारकोल",
+    "bgCustom": "कस्टम रंग",
     "name": "हिन्दी",
     "pastTitle": "संस्करण इतिहास",
     "pastCurrent": "मौजूदा संस्करण",
@@ -2410,6 +2522,14 @@ const messages = {
     "pvpNewGameBlocked": "नया खेल शुरू करने से पहले हार मानें या कमरा छोड़ें।"
   },
   "bn": {
+    "bgThemeLabel": "পৃষ্ঠার পটভূমি",
+    "bgWarm": "উষ্ণ আইভরি",
+    "bgParchment": "পার্চমেন্ট",
+    "bgSage": "সেজ সবুজ",
+    "bgSlate": "কুয়াশা নীল",
+    "bgWalnut": "গাঢ় কাঠ",
+    "bgCharcoal": "রাতের চারকোল",
+    "bgCustom": "কাস্টম রঙ",
     "name": "বাংলা",
     "pastTitle": "সংস্করণের ইতিহাস",
     "pastCurrent": "বর্তমান সংস্করণ",
@@ -2582,6 +2702,14 @@ const messages = {
     "pvpNewGameBlocked": "নতুন খেলা শুরু করার আগে হার মানুন বা রুম ত্যাগ করুন।"
   },
   "id": {
+    "bgThemeLabel": "Latar halaman",
+    "bgWarm": "Gading hangat",
+    "bgParchment": "Perkamen",
+    "bgSage": "Hijau sage",
+    "bgSlate": "Biru kabut",
+    "bgWalnut": "Kayu gelap",
+    "bgCharcoal": "Arang malam",
+    "bgCustom": "Warna kustom",
     "name": "Bahasa Indonesia",
     "pastTitle": "Riwayat versi",
     "pastCurrent": "Versi saat ini",
@@ -2754,6 +2882,14 @@ const messages = {
     "pvpNewGameBlocked": "Menyerah atau keluar dari ruang sebelum memulai permainan baru."
   },
   "vi": {
+    "bgThemeLabel": "Nền trang",
+    "bgWarm": "Trắng ngà ấm",
+    "bgParchment": "Giấy da",
+    "bgSage": "Xanh xô thơm",
+    "bgSlate": "Xanh sương",
+    "bgWalnut": "Gỗ tối",
+    "bgCharcoal": "Than đêm",
+    "bgCustom": "Màu tùy chỉnh",
     "name": "Tiếng Việt",
     "pastTitle": "Lịch sử phiên bản",
     "pastCurrent": "Phiên bản hiện tại",
@@ -2926,6 +3062,14 @@ const messages = {
     "pvpNewGameBlocked": "Hãy đầu hàng hoặc rời phòng trước khi bắt đầu ván mới."
   },
   "th": {
+    "bgThemeLabel": "สีพื้นหลังหน้า",
+    "bgWarm": "งาช้างอุ่น",
+    "bgParchment": "กระดาษเก่า",
+    "bgSage": "เขียวเสจ",
+    "bgSlate": "ฟ้าหมอก",
+    "bgWalnut": "ไม้เข้ม",
+    "bgCharcoal": "ถ่านยามค่ำ",
+    "bgCustom": "สีที่กำหนดเอง",
     "name": "ไทย",
     "pastTitle": "ประวัติเวอร์ชัน",
     "pastCurrent": "เวอร์ชันปัจจุบัน",

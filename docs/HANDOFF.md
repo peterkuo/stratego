@@ -60,6 +60,14 @@ node tools/preview.mjs 4197 --lan 192.168.1.25
 - **交付版本**：`v002`（程式提交 `0714ae8db3f635c18522a524e55339fc0536e306`，純交接紀錄不升版）
 - **公開目錄佇列**：已投遞進 `webapp-kit` `directory-queue`，待全批補推完成後合批同步至 `webApps`。
 
+## Wave 2 棋類修繕對齊紀錄 (v004, `2026-12-27`)
+- **對齊範圍**：`R105`/`R143`、`R100`、`R110`/`R169`、`R111`/`R168`、`R163` 護眼配色＋零擠移勝率條 `#evalBar`（既有 `armOrConfirm` 2.5s 防誤觸與 `touch-action: none` 拖曳保留）。
+- **核心異動**：
+  1. `style.css`：補齊全域 `[hidden] { display: none !important; }`、R163 色票樣式與深色模式高對比覆寫（含 `--accent-ink`、棋盤亮度 `0.93`）、`#evalBar` 零擠移細長勝率條；手機 `390×844` `.topbar` 收斂單行（`91px → 51px`）。
+  2. `index.html`：`<select id="language">` 移入 `#helpDialog` 頂端；`#helpDialog` 移為第一個 `<dialog>`；`#otherApps` 補靜態 `href="https://peterkuo.github.io/webApps/"`（置於 `<!-- web:install -->` 外、`offline.html` 保留）；偏好區補 6 組校準色票＋自訂 `<input type="color" id="bgColorPicker">`；`.board-frame` 補 `#evalBar`。
+  3. `app.js` / `locales.js`：實作 R163 `BG_PRESETS`＋亮度推導＋持久化至 `stratego:bg:v1`（18 語系補 8 個 key）；`refreshEvaluation()` 同步更新 `#evalBar`；`tools/verify.mjs` 與 `tools/history.mjs` 比照金絲雀 `xiangqi` 精確白名單放行 `href="https://peterkuo.github.io/webApps/"`。
+- **驗收結果（`v004`）**：`offline.html` 重建 PASS、31/31 tests PASS（含 2,000 局差分／不變量／P2P 防作弊／`verify.mjs`）、`stability-lint` 0 error / 0 warn、`stability-smoke` 8/8 gates PASS、無頭 Edge CDP（`390×844` / `de` / `ar` / `1280×800` / `file://` `offline.html`）0 錯誤、0px 溢位、`.topbar` `51px`、R163 深色與自訂 `#112233` 實測生效。
+
 ## 審查修繕紀錄（v003, `2026-12-26`）
 - 依 `docs/REVIEW.md` 完成全部 5 項關鍵 Bug 與 Top 3 高槓桿升級：
   1. **暗棋編解碼與分享連結修復**：`Engine.decodePosition` 不再把未知暗棋 `'?'` 靜默轉成 `'4'`，改保留 `rank: null` 與 `hasHiddenUnknowns: true`（新增 Gate 2e 單元測試）；匯入含 `?` 局面自動導向殘局編輯並提示補齊棋種；`#shareBtn` 僅於完全公開局面帶 `#pos=`，且 `#btnNativeShare` 改採 `$('shareUrlInput').value` 完整保留 `?room=` 與 `#pos=`。

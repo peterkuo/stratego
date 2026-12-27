@@ -8,7 +8,104 @@
 
   const STORAGE_LANG = 'stratego:lang';
   const STORAGE_STATE = 'stratego:state:v1';
+  const STORAGE_BG = 'stratego:bg:v1';
   const STATE_SCHEMA_VERSION = 1;
+
+  // R163: Eye-care background + functional chrome palettes
+  const BG_PRESETS = {
+    warm: { bg: '#f4f1e8', surface: '#fbf9f4', surfaceAlt: '#ece7da', ink: '#2c2a26', muted: '#5f5a50', line: '#d5cfc0', accent: '#38574a', accentHover: '#2c453a', accentInk: '#f4f1e8', dark: false },
+    parchment: { bg: '#dfd9cb', surface: '#e8e2d5', surfaceAlt: '#d5cebe', ink: '#27231e', muted: '#524b41', line: '#c4bba8', accent: '#355245', accentHover: '#294036', accentInk: '#f4f1e8', dark: false },
+    sage: { bg: '#d3dfd4', surface: '#dfe9e0', surfaceAlt: '#c8d6c9', ink: '#1e2820', muted: '#465448', line: '#b4c6b6', accent: '#2c5540', accentHover: '#224232', accentInk: '#f4f1e8', dark: false },
+    slate: { bg: '#d4dce3', surface: '#e0e7ed', surfaceAlt: '#c8d2dc', ink: '#1d252d', muted: '#47535f', line: '#b2beca', accent: '#2b4f6e', accentHover: '#213f58', accentInk: '#f4f1e8', dark: false },
+    walnut: { bg: '#231f1b', surface: '#2e2923', surfaceAlt: '#3a332b', ink: '#f3ece0', muted: '#c2b6a3', line: '#4d443a', accent: '#7da68d', accentHover: '#6a947a', accentInk: '#141c17', dark: true },
+    charcoal: { bg: '#161918', surface: '#202523', surfaceAlt: '#2a312e', ink: '#eef1ed', muted: '#b1bbb5', line: '#3b4440', accent: '#7bb396', accentHover: '#67a083', accentInk: '#111814', dark: true }
+  };
+  const BG_SWATCH_KEYS = { warm: 'bgWarm', parchment: 'bgParchment', sage: 'bgSage', slate: 'bgSlate', walnut: 'bgWalnut', charcoal: 'bgCharcoal' };
+  let bgTheme = 'warm';
+  let bgCustom = '#f4f1e8';
+  function hexToRgb(hex) {
+    const clean = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+    if (!clean) return null;
+    const n = parseInt(clean[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbToHex(r, g, b) {
+    const c = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+    return '#' + c(r) + c(g) + c(b);
+  }
+  function relLum([r, g, b]) {
+    const f = c => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function shiftRgb(rgb, d) { return [rgb[0] + d, rgb[1] + d, rgb[2] + d]; }
+  function deriveCustomPalette(hex) {
+    const rgb = hexToRgb(hex) || [244, 241, 232];
+    const dark = relLum(rgb) < 0.32;
+    return {
+      bg: rgbToHex(...rgb),
+      surface: rgbToHex(...shiftRgb(rgb, dark ? 14 : 11)),
+      surfaceAlt: rgbToHex(...shiftRgb(rgb, dark ? 26 : -14)),
+      line: rgbToHex(...shiftRgb(rgb, dark ? 44 : -32)),
+      ink: dark ? '#f2f0eb' : '#1f1d1a',
+      muted: dark ? '#c2beb5' : '#4a4640',
+      accent: dark ? '#7cb396' : '#2f5242',
+      accentHover: dark ? '#67a083' : '#244033',
+      accentInk: dark ? '#101814' : '#ffffff',
+      dark
+    };
+  }
+  function saveBgTheme() {
+    safeSetItem(STORAGE_BG, JSON.stringify({ bgTheme, bgCustom }));
+  }
+  function loadBgTheme() {
+    try {
+      const raw = safeGetItem(STORAGE_BG);
+      if (!raw) return;
+      const obj = JSON.parse(raw);
+      if (obj && (obj.bgTheme === 'custom' || Object.hasOwn(BG_PRESETS, obj.bgTheme))) bgTheme = obj.bgTheme;
+      if (obj && typeof obj.bgCustom === 'string' && /^#[0-9a-f]{6}$/i.test(obj.bgCustom)) bgCustom = obj.bgCustom;
+    } catch {}
+  }
+  function applyBgTheme(themeKey, customHex) {
+    const p = themeKey === 'custom' ? deriveCustomPalette(customHex) : (BG_PRESETS[themeKey] || BG_PRESETS.warm);
+    const root = document.documentElement.style;
+    root.setProperty('--bg', p.bg);
+    root.setProperty('--surface', p.surface);
+    root.setProperty('--surface-alt', p.surfaceAlt);
+    root.setProperty('--ink', p.ink);
+    root.setProperty('--muted', p.muted);
+    root.setProperty('--line', p.line);
+    root.setProperty('--border', p.line);
+    root.setProperty('--accent', p.accent);
+    root.setProperty('--accent-hover', p.accentHover);
+    root.setProperty('--accent-ink', p.accentInk);
+    document.body.dataset.bgDark = p.dark ? '1' : '0';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', p.bg);
+    for (const sw of document.querySelectorAll('.bg-swatch')) {
+      sw.setAttribute('aria-checked', sw.dataset.bgTheme === themeKey ? 'true' : 'false');
+    }
+    if ($('bgColorPicker')) {
+      $('bgColorPicker').value = themeKey === 'custom' && /^#[0-9a-f]{6}$/i.test(customHex || '') ? customHex : p.bg;
+    }
+  }
+  function bindBgThemeControls() {
+    for (const sw of document.querySelectorAll('.bg-swatch')) {
+      sw.addEventListener('click', () => {
+        bgTheme = sw.dataset.bgTheme || 'warm';
+        saveBgTheme();
+        applyBgTheme(bgTheme, bgCustom);
+      });
+    }
+    if ($('bgColorPicker')) {
+      $('bgColorPicker').addEventListener('input', () => {
+        bgTheme = 'custom';
+        bgCustom = $('bgColorPicker').value;
+        saveBgTheme();
+        applyBgTheme('custom', bgCustom);
+      });
+    }
+  }
   const CANONICAL_URL = 'https://peterkuo.github.io/stratego/';
   const VALID_ASSIST_MODES = ['off', 'both', 'R', 'B'];
   const RANKS_ORDER = ['10', '9', '8', '7', '6', '5', '4', '3', '2', '1', 'B', 'F'];
@@ -274,6 +371,12 @@
       other.setAttribute('href', 'https://peterkuo.github.io/webApps/');
       other.setAttribute('aria-label', t('otherApps'));
     }
+    for (const sw of document.querySelectorAll('.bg-swatch')) {
+      const lbl = t(BG_SWATCH_KEYS[sw.dataset.bgTheme] || 'bgWarm');
+      if (lbl) { sw.setAttribute('aria-label', lbl); sw.title = lbl; }
+    }
+    if ($('bgThemeSwatches')) $('bgThemeSwatches').setAttribute('aria-label', t('bgThemeLabel'));
+    if ($('bgColorPicker')) { $('bgColorPicker').setAttribute('aria-label', t('bgCustom')); $('bgColorPicker').title = t('bgCustom'); }
     populateTemplateSelect();
     populateEndgameRankSelect();
     populateStudyCategories();
@@ -556,15 +659,19 @@
   // ---- Evaluation Computation ----
   function refreshEvaluation() {
     const box = $('evalBox');
+    const thinBar = $('evalBar');
+    const thinFill = $('evalBarThinFill');
     if (!evalOn || !isEvalAllowed()) {
       lastEval = null;
       box.hidden = true;
+      if (thinBar) thinBar.hidden = true;
       return;
     }
     const active = getActiveState();
     if (active.phase !== 'playing' && active.phase !== 'over') {
       lastEval = null;
       box.hidden = true;
+      if (thinBar) thinBar.hidden = true;
       return;
     }
     const viewer = getViewerSide();
@@ -580,8 +687,15 @@
     box.hidden = false;
     const redProb = side === Engine.RED ? lastEval.winProb : (1 - lastEval.winProb);
     const pct = Math.round(lastEval.winProb * 100);
+    const redPct = Math.round(redProb * 100);
     $('evalPct').textContent = sideLabel(side) + ' ' + pct + '%';
-    $('evalBarFill').style.width = Math.round(redProb * 100) + '%';
+    $('evalBarFill').style.width = redPct + '%';
+    if (thinBar && thinFill) {
+      thinBar.hidden = false;
+      const isDesk = window.matchMedia && window.matchMedia('(min-width: 821px)').matches;
+      thinFill.style.width = isDesk ? '100%' : (redPct + '%');
+      thinFill.style.height = isDesk ? (redPct + '%') : '100%';
+    }
     const moveStr = lastEval.bestMove
       ? Engine.sqToCoord(lastEval.bestMove.from) + '→' + Engine.sqToCoord(lastEval.bestMove.to)
       : '—';
@@ -1881,8 +1995,11 @@
 
   // ---- Init ----
   function init() {
+    loadBgTheme();
+    applyBgTheme(bgTheme, bgCustom);
     initLanguages();
     bindControls();
+    bindBgThemeControls();
     if (!restoreFromUrlOrStorage()) {
       startNewGame();
     }

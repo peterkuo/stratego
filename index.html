@@ -46,7 +46,6 @@
           <option value="5" data-text="lv5">Lv.5 Master</option>
           <option value="6" data-text="lv6">Lv.6 Grandmaster</option>
         </select>
-        <select id="language" class="top-select lang-select" aria-label="Language"></select>
         <button id="shareBtn" type="button" class="icon-btn" aria-label="Share" title="Share" aria-haspopup="dialog">↗</button>
         <button id="help" type="button" class="icon-btn" aria-label="Help" aria-haspopup="dialog">?</button>
       </div>
@@ -97,6 +96,7 @@
         </div>
 
         <div class="board-frame">
+          <div id="evalBar" class="board-eval-bar" hidden aria-hidden="true"><div id="evalBarThinFill" class="board-eval-bar-fill"></div></div>
           <div id="board" class="board" role="grid" aria-label="Stratego Board"></div>
           <div id="curtain" class="curtain" hidden>
             <div class="curtain-card">
@@ -182,6 +182,68 @@
       </aside>
     </main>
   </div>
+
+  <!-- Help Dialog (first dialog for consistent modal/update lookup; preserves webapp-kit structure) -->
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" type="submit" class="icon-btn" aria-label="Close">×</button>
+    </form>
+    <section class="help-prefs">
+      <div class="pref-row">
+        <label for="language" data-text="language">Language</label>
+        <select id="language" class="top-select lang-select" aria-label="Language"></select>
+      </div>
+      <div class="pref-row pref-row-stack">
+        <span data-text="bgThemeLabel">Page background</span>
+        <div class="bg-theme-controls">
+          <div id="bgThemeSwatches" class="bg-swatches" role="radiogroup" aria-label="Page background">
+            <button type="button" class="bg-swatch" data-bg-theme="warm" style="background:#f4f1e8" aria-label="Warm ivory"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="parchment" style="background:#dfd9cb" aria-label="Parchment"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="sage" style="background:#d3dfd4" aria-label="Sage green"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="slate" style="background:#d4dce3" aria-label="Mist blue"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="walnut" style="background:#231f1b" aria-label="Study dark wood"></button>
+            <button type="button" class="bg-swatch" data-bg-theme="charcoal" style="background:#161918" aria-label="Midnight charcoal"></button>
+          </div>
+          <label class="bg-custom-label">
+            <input id="bgColorPicker" type="color" value="#f4f1e8" aria-label="Custom color">
+          </label>
+        </div>
+      </div>
+    </section>
+    <section class="help-rules">
+      <p data-text="helpIntro"></p>
+      <p data-text="helpCombat"></p>
+      <p data-text="helpAntiCheat"></p>
+      <p data-text="helpEval"></p>
+    </section>
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="stratego.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      <p class="other-apps-wrap"><a id="otherApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">Explore more apps by TaiOne ↗</a></p>
+    </footer>
+  </dialog>
 
   <!-- Mode & P2P Dialog -->
   <dialog id="modeDialog" class="app-dialog" aria-labelledby="modeDialogTitle">
@@ -293,46 +355,6 @@
         <button id="btnAssistDecline" type="button" class="btn-ctl" data-text="decline">Decline</button>
       </div>
     </div>
-  </dialog>
-
-  <!-- Help Dialog (preserves webapp-kit update/download/history/install structure) -->
-  <dialog id="helpDialog" aria-labelledby="guide">
-    <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
-      <button id="close" type="submit" class="icon-btn" aria-label="Close">×</button>
-    </form>
-    <section class="help-rules">
-      <p data-text="helpIntro"></p>
-      <p data-text="helpCombat"></p>
-      <p data-text="helpAntiCheat"></p>
-      <p data-text="helpEval"></p>
-    </section>
-    <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
-    <p data-text="browserUpdates"></p>
-    <span id="updateStatus" role="status"></span>
-    <a id="offline" href="./offline.html" download="stratego.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
-    </a>
-    <p data-text="downloadHelp"></p>
-    <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
-      <p data-text="pastHint"></p>
-      <p id="versionNotice" role="status" hidden></p>
-      <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
-    </details>
-    <h3>iPhone / iPad</h3>
-    <p data-text="installApple"></p>
-    <h3>Android</h3>
-    <p data-text="installAndroid"></p>
-    <!-- /web:install -->
-    <footer>
-      <p data-text="author"></p>
-      <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
-      <p class="other-apps-wrap"><a id="otherApps" target="_blank" rel="noopener noreferrer" data-text="otherApps">Explore more apps by TaiOne ↗</a></p>
-    </footer>
   </dialog>
 
   <div id="errorBanner" class="error-banner" role="alert" hidden>
