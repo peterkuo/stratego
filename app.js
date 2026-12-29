@@ -648,7 +648,9 @@
   function scheduleAIMove() {
     stopAI();
     aiThinking = true;
-    aiTimer = setTimeout(() => {
+    const scheduledGame = state;
+    const timer = aiTimer = setTimeout(() => {
+      if (aiTimer !== timer || state !== scheduledGame || mode !== 'ai' || state.turn === localPlayerSide) return;
       aiThinking = false;
       if (state.phase !== 'playing') return;
       const move = AI.chooseMove(state, aiLevel);
@@ -1692,6 +1694,7 @@
       btn.addEventListener('click', () => {
         const nextMode = btn.dataset.mode;
         if (nextMode === 'pvp') {
+          stopAI();
           mode = 'pvp';
           $('pvpPanel').hidden = false;
           renderModeBadge();

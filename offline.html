@@ -1407,7 +1407,7 @@ SOFTWARE.</pre></details>
   </div>
   <div id="appToast" popover="manual" class="app-toast" role="status"></div>
 <script>
-const RELEASE = 'v004';
+const RELEASE = 'v005';
 </script>
 <script>
 'use strict';
@@ -8585,7 +8585,9 @@ return exports.encodeQR;
   function scheduleAIMove() {
     stopAI();
     aiThinking = true;
-    aiTimer = setTimeout(() => {
+    const scheduledGame = state;
+    const timer = aiTimer = setTimeout(() => {
+      if (aiTimer !== timer || state !== scheduledGame || mode !== 'ai' || state.turn === localPlayerSide) return;
       aiThinking = false;
       if (state.phase !== 'playing') return;
       const move = AI.chooseMove(state, aiLevel);
@@ -9629,6 +9631,7 @@ return exports.encodeQR;
       btn.addEventListener('click', () => {
         const nextMode = btn.dataset.mode;
         if (nextMode === 'pvp') {
+          stopAI();
           mode = 'pvp';
           $('pvpPanel').hidden = false;
           renderModeBadge();

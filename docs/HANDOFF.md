@@ -74,3 +74,7 @@ node tools/preview.mjs 4197 --lan 192.168.1.25
   2. **階段分離與單一視覺焦點**：將 `#setupPanel` 移入右欄並與對戰控制區依 `phase === 'setup'` 互斥切換（`1280×800` 首屏無捲動可見完整棋盤＋籌碼＋唯一實心主鍵 `#btnReadyBattle`）；移除 `#btnNewGame` 假主色 `.btn-accent`；將 `#evalLevelSelect` 收進 `#evalBox`；為 `#btnResign`、`#btnNewGame`（對局中）、`#btnClearSetup` 加上 2.5 秒兩段式防誤觸確認（R099）。
   3. **狀態機同步與手機 44px／特殊棋辨識**：`startNewGame()` 重設 `localPlayerSide = RED` 與 `flipped = false`；`#egStart` 依先手翻轉棋盤並阻擋含 `?` 開戰；打譜模式 `#btnUndo`/`#btnForward` 同步 `studyStep`；補齊 P2P `audit_reveal` 的 `no_moves` 終局同步與暗子還原；阻擋 P2P 進行中單方 `#btnNewGame` 洗盤；補齊 18 語系 3 個新鍵值；將 `.btn-sm`/`.tray-chip`/`.study-chip`/`.move-btn` 統一拉齊至 `44px`，並於 `<=440px` 保留 `1/2/3` 特殊兵種標籤與底邊識別線。
 - **驗證結果**：重編 `offline.html` 後，全套單元與規格驗證 `31/31 PASS`、`stability-lint stratego` `0 error(s), 0 warn(s)`、`stability-smoke stratego` `5/5 gates PASS`。
+
+## v005 回歸檢查
+
+切桌時撤銷單人 AI，防止舊局干預新局。R252 檢查局面與控制權，保留正常單人回合。
