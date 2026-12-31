@@ -366,7 +366,7 @@
     }
     const errDismiss = $('errDismissBtn');
     if (errDismiss) errDismiss.setAttribute('aria-label', t('close'));
-    const other = $('otherApps');
+    const other = $('moreApps');
     if (other) {
       other.setAttribute('href', 'https://peterkuo.github.io/webApps/');
       other.setAttribute('aria-label', t('otherApps'));
@@ -766,7 +766,7 @@
 
   function renderCurtain() {
     const el = $('curtain');
-    if (mode === 'local' && curtainPendingSide && state.phase === 'playing') {
+    if (mode === 'local' && curtainPendingSide && ['setup', 'playing'].includes(state.phase)) {
       el.hidden = false;
       $('curtainText').textContent = t('curtainHandover', { side: sideLabel(curtainPendingSide) });
     } else {
@@ -841,7 +841,7 @@
         cell.appendChild(rl);
       }
 
-      const p = viewState.board[sq];
+      const p = mode === 'local' && curtainPendingSide ? null : viewState.board[sq];
       if (p) {
         const pEl = document.createElement('div');
         pEl.className = 'piece ' + (p.side === Engine.RED ? 'red' : 'blue');
@@ -872,7 +872,7 @@
   function renderSetupPanel() {
     const panel = $('setupPanel');
     const show = state.phase === 'setup' && mode !== 'endgame' && !(mode === 'pvp' && pvpRole === 'spectator');
-    panel.hidden = !show;
+    panel.hidden = !show || (mode === 'local' && !!curtainPendingSide);
     const bc = $('battleControls');
     const buc = $('battleUtilControls');
     if (bc) bc.hidden = show;
@@ -1641,15 +1641,16 @@
     });
 
     $('btnReadyBattle').addEventListener('click', e => {
-      if (totalRemainingSetup(setupActiveSide) > 0) return;
+      if (curtainPendingSide || totalRemainingSetup(setupActiveSide) > 0) return;
       resetAllConfirms();
       if (mode === 'local' && setupActiveSide === Engine.RED) {
         setupActiveSide = Engine.BLUE;
         flipped = true;
         Engine.applySetupToState(state, Engine.BLUE, Engine.templateToSetup(Engine.BLUE, variant, 0, false));
-        curtainPendingSide = null;
+        selectedSq = null;
+        curtainPendingSide = Engine.BLUE;
         renderAll();
-        showToast(t('setupBlue'), e.currentTarget);
+        $('curtainConfirm').focus();
         return;
       }
       if (mode === 'local' && setupActiveSide === Engine.BLUE) {
@@ -1674,7 +1675,7 @@
 
     $('curtainConfirm').addEventListener('click', () => {
       curtainPendingSide = null;
-      flipped = state.turn === Engine.BLUE;
+      flipped = (state.phase === 'setup' ? setupActiveSide : state.turn) === Engine.BLUE;
       renderAll();
     });
 
